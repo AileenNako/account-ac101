@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ระบบบัญชีสมุดรายวันเฉพาะ ร้านไอลีนเครื่องเขียน (กิจการสมมติ) — งานรายวิชา AC101" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>ระบบบัญชีสมุดรายวันเฉพาะ · ร้านไอลีนเครื่องเขียน</title>
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('aileen-books-v1') || '{}');
+        if (s.state && s.state.theme === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

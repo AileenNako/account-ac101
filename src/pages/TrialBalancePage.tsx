@@ -1,0 +1,84 @@
+import { FileSpreadsheet, Printer, Scale } from 'lucide-react'
+import { DocHeader, EmptyState, PageHeader, WarningList } from '@/components/common'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/primitives'
+import { useLedger } from '@/hooks/useLedger'
+import { exportExcel } from '@/lib/export'
+import { money, moneyBlank } from '@/lib/format'
+import { cn } from '@/lib/utils'
+import { useBooks } from '@/store/useBooks'
+import { AlertTriangle } from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+export function TrialBalancePage() {
+  const { tb, warnings } = useLedger()
+  const state = useBooks()
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={<><Scale className="size-3.5" /> รายงาน</>}
+        title="งบทดลอง"
+        description="จัดทำจากยอดคงเหลือของบัญชีแยกประเภททั่วไป และตรวจความสมดุลโดยอัตโนมัติ"
+        actions={
+          <>
+            <Button variant="outline" onClick={() => exportExcel(state)}><FileSpreadsheet /> ส่งออก Excel</Button>
+            <Button onClick={() => window.print()}><Printer /> พิมพ์ / PDF</Button>
+          </>
+        }
+      />
+
+      {tb.rows.length > 0 && <WarningList warnings={warnings} className="no-print mb-6" />}
+
+      <Card className="print-plain mx-auto max-w-4xl px-6 py-10 sm:px-12">
+        <DocHeader title="งบทดลอง" className="mb-8" />
+        {tb.rows.length === 0 ? (
+          <EmptyState icon={Scale} title="ยังไม่มียอดคงเหลือ" description="บันทึกรายการในสมุดรายวันหรือโหลดรายการค้าตัวอย่างเพื่อจัดทำงบทดลอง" />
+        ) : (
+          <table className="ledger doc-title text-[15px]">
+            <thead>
+              <tr>
+                <th className="w-28 text-center">เลขที่บัญชี</th>
+                <th>ชื่อบัญชี</th>
+                <th className="num w-44">เดบิต</th>
+                <th className="num w-44">เครดิต</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tb.rows.map((r) => (
+                <tr key={r.code}>
+                  <td className="text-center font-mono text-[13px]">{r.code}</td>
+                  <td>
+                    <Link to={`/ledger/${r.code}`} className="hover:text-primary hover:underline">{r.name}</Link>
+                    {r.wrongSide && (
+                      <span className="ml-2 inline-flex items-center gap-1 text-[12px] text-warning" title="ยอดคงเหลือผิดด้านจากยอดปกติ (W-04)">
+                        <AlertTriangle className="size-3.5" /> ผิดด้าน
+                      </span>
+                    )}
+                  </td>
+                  <td className="num">{moneyBlank(r.dr)}</td>
+                  <td className="num">{moneyBlank(r.cr)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td />
+                <td className="text-center">รวม</td>
+                <td className={cn('num', !tb.balanced && 'text-danger')}><div className="grand py-1">{money(tb.totalDr)}</div></td>
+                <td className={cn('num', !tb.balanced && 'text-danger')}><div className="grand py-1">{money(tb.totalCr)}</div></td>
+              </tr>
+              {!tb.balanced && (
+                <tr>
+                  <td />
+                  <td className="text-center text-danger">ผลต่าง</td>
+                  <td colSpan={2} className="num text-danger">{money(Math.abs(tb.diff))}</td>
+                </tr>
+              )}
+            </tfoot>
+          </table>
+        )}
+      </Card>
+    </>
+  )
+}

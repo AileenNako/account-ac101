@@ -1,0 +1,249 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f6f7fb;
+  --foreground: #111827;
+  --card: #ffffff;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --primary: #1e3a5f;
+  --primary-hover: #17304f;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e8eef6;
+  --gold: #b08d57;
+  --gold-soft: #f6efe3;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --sidebar: #0f1e33;
+  --sidebar-foreground: #c7d2e1;
+  --sidebar-muted: #7a8aa3;
+  --sidebar-active: #1b3150;
+  --table-head: #f8fafc;
+  --table-stripe: #fafbfc;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b1220;
+  --foreground: #e5e9f0;
+  --card: #111a2b;
+  --muted: #172236;
+  --muted-foreground: #8d9ab0;
+  --border: #22304a;
+  --border-strong: #2e3e5c;
+  --primary: #6c9bd6;
+  --primary-hover: #82acdf;
+  --primary-foreground: #0b1220;
+  --primary-soft: #1a2a44;
+  --gold: #c9a56e;
+  --gold-soft: #2a2416;
+  --success: #34d399;
+  --success-soft: #0f2a22;
+  --danger: #f87171;
+  --danger-soft: #2d1416;
+  --warning: #fbbf24;
+  --warning-soft: #2b2312;
+  --sidebar: #070d18;
+  --sidebar-foreground: #c7d2e1;
+  --sidebar-muted: #6b7a93;
+  --sidebar-active: #15233b;
+  --table-head: #142035;
+  --table-stripe: #0f1828;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'IBM Plex Sans Thai', ui-sans-serif, system-ui, sans-serif;
+  --font-doc: 'Sarabun', 'IBM Plex Sans Thai', serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-table-head: var(--table-head);
+  --color-table-stripe: var(--table-stripe);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ตารางสมุดบัญชีแบบทางการ */
+  .ledger {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+  }
+  .ledger th {
+    background: var(--table-head);
+    color: var(--muted-foreground);
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.01em;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-strong);
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .ledger th.num {
+    text-align: right;
+  }
+  .ledger td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ledger.compact th,
+  .ledger.compact td {
+    padding: 8px 9px;
+    font-size: 13.5px;
+  }
+  .ledger.no-sticky th {
+    position: static;
+  }
+  .ledger.no-stripe tbody tr:nth-child(even) td {
+    background: transparent;
+  }
+  .ledger tbody tr:nth-child(even) td {
+    background: var(--table-stripe);
+  }
+  .ledger tbody tr:hover td {
+    background: var(--primary-soft);
+  }
+  .ledger .sticky-act {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background: var(--card);
+    box-shadow: -4px 0 8px -4px rgba(15, 30, 51, 0.08);
+  }
+  .ledger thead .sticky-act {
+    background: var(--table-head);
+  }
+  .ledger tbody tr:nth-child(even) .sticky-act {
+    background: var(--table-stripe);
+  }
+  .ledger tbody tr:hover .sticky-act {
+    background: var(--primary-soft);
+  }
+  .ledger .vline {
+    border-left: 1px solid var(--border-strong);
+  }
+  .ledger tfoot td {
+    font-weight: 600;
+    padding: 10px 12px;
+    background: var(--card);
+  }
+  .ledger .grand {
+    border-top: 1px solid var(--foreground);
+    border-bottom: 3px double var(--foreground);
+  }
+  .ledger tr.is-test td {
+    background: var(--warning-soft) !important;
+  }
+  .ledger tr.is-highlight td {
+    background: var(--gold-soft) !important;
+    transition: background 0.6s;
+  }
+
+  .doc-title {
+    font-family: var(--font-doc);
+  }
+}
+
+/* แอนิเมชันของ Dialog / Sheet */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sheet-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-overlay[data-state='open'] { animation: fade-in 0.15s ease-out; }
+.anim-dialog[data-state='open'] { animation: dialog-in 0.18s ease-out; }
+.anim-sheet[data-state='open'] { animation: sheet-in 0.28s cubic-bezier(0.32, 0.72, 0, 1); }
+.anim-pop[data-state='open'] { animation: pop-in 0.12s ease-out; }
+
+.print-only { display: none; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  @page landscape { size: A4 landscape; margin: 10mm; }
+  .print-landscape { page: landscape; }
+  .print-landscape .ledger { font-size: 9.5pt; }
+  .print-landscape .ledger th, .print-landscape .ledger td { padding: 5px 6px; }
+  :root, .dark {
+    --background: #fff; --card: #fff; --foreground: #000; --muted-foreground: #333;
+    --border: #999; --border-strong: #666; --table-head: #fff; --table-stripe: #fff;
+  }
+  body { font-family: var(--font-doc); font-size: 12pt; background: #fff; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  .print-plain { box-shadow: none !important; border: none !important; padding: 0 !important; }
+  .ledger th { position: static; color: #000; border-bottom: 1px solid #000; }
+  .ledger td { border-bottom: 1px solid #ccc; }
+  main { padding: 0 !important; }
+}
