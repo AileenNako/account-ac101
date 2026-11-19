@@ -143,9 +143,11 @@ function RailTooltip({ label, badge, children }: { label: ReactNode; badge?: Rea
 }
 
 function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onToggle?: () => void; onNavigate?: () => void }) {
+  const { pathname } = useLocation()
   const groups = useNav()
   const company = useBooks((s) => s.company)
   const testMode = useBooks((s) => s.testMode)
+  const isItemActive = (to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`))
 
   const brand = (
     <div className={cn('flex items-center gap-3 pb-3.5 pt-4', collapsed ? 'justify-center px-2' : 'px-4')}>
@@ -174,57 +176,52 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
             )}
             <div className={cn('flex flex-col gap-0.5', collapsed && 'items-center gap-1.5')}>
               {g.items.map((it) => {
+                const isActive = isItemActive(it.to)
                 const link = (
                   <NavLink
                     key={it.to}
                     to={it.to}
                     end={it.to === '/'}
                     onClick={onNavigate}
-                    className={({ isActive }) =>
-                      cn(
-                        'group relative flex items-center border-0 border-transparent outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold/60',
-                        collapsed ? 'size-10 justify-center rounded-xl' : 'w-full gap-2.5 rounded-lg px-3 py-1.5 text-[13.5px]',
-                        isActive ? 'bg-sidebar-active font-medium text-white' : 'hover:bg-white/[0.07] hover:text-white',
-                      )
-                    }
+                    className={cn(
+                      'group relative flex items-center border-0 border-transparent outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold/60',
+                      collapsed ? 'size-10 justify-center rounded-xl' : 'w-full gap-2.5 rounded-lg px-3 py-1.5 text-[13.5px]',
+                      isActive ? 'bg-sidebar-active font-medium text-white shadow-xs ring-1 ring-white/10' : 'hover:bg-white/[0.07] hover:text-white',
+                    )}
                   >
-                    {({ isActive }) => (
-                      <>
-                        {isActive && (
-                          <motion.span
-                            layoutId="nav-active"
-                            className={cn('absolute left-0 w-[3px] rounded-r bg-gold', collapsed ? 'inset-y-2' : 'inset-y-1.5')}
-                          />
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className={cn('absolute left-0 w-[3px] rounded-r bg-gold', collapsed ? 'inset-y-2' : 'inset-y-1.5')}
+                      />
+                    )}
+                    {it.dot ? (
+                      collapsed ? (
+                        <span className="relative grid size-5 place-items-center">
+                          <it.icon className={cn('size-[18px]', isActive ? 'text-gold' : 'text-sidebar-muted group-hover:text-sidebar-foreground')} />
+                          <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full ring-2 ring-sidebar" style={{ background: BOOKS[it.dot].color }} />
+                        </span>
+                      ) : (
+                        <BookDot book={it.dot} className="mx-1 size-2 shrink-0 ring-2 ring-white/15" />
+                      )
+                    ) : (
+                      <it.icon className={cn('size-[17px] shrink-0', isActive ? 'text-gold' : 'text-sidebar-muted group-hover:text-sidebar-foreground')} />
+                    )}
+                    {!collapsed && <span className="flex-1 truncate">{it.label}</span>}
+                    {!collapsed && it.count !== undefined && (
+                      <span
+                        className={cn(
+                          'min-w-6 rounded-md px-1.5 text-center text-[11px] font-medium',
+                          isActive ? 'bg-white/15 text-white' : 'bg-white/[0.06] text-sidebar-muted',
                         )}
-                        {it.dot ? (
-                          collapsed ? (
-                            <span className="relative grid size-5 place-items-center">
-                              <it.icon className={cn('size-[18px]', isActive ? 'text-gold' : 'text-sidebar-muted group-hover:text-sidebar-foreground')} />
-                              <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full ring-2 ring-sidebar" style={{ background: BOOKS[it.dot].color }} />
-                            </span>
-                          ) : (
-                            <BookDot book={it.dot} className="mx-1 size-2 shrink-0 ring-2 ring-white/15" />
-                          )
-                        ) : (
-                          <it.icon className={cn('size-[17px] shrink-0', isActive ? 'text-gold' : 'text-sidebar-muted group-hover:text-sidebar-foreground')} />
-                        )}
-                        {!collapsed && <span className="flex-1 truncate">{it.label}</span>}
-                        {!collapsed && it.count !== undefined && (
-                          <span
-                            className={cn(
-                              'min-w-6 rounded-md px-1.5 text-center text-[11px] font-medium',
-                              isActive ? 'bg-white/15 text-white' : 'bg-white/[0.06] text-sidebar-muted',
-                            )}
-                          >
-                            {it.count}
-                          </span>
-                        )}
-                        {collapsed && it.count !== undefined && it.count > 0 && (
-                          <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-white/15 px-1 text-[10px] font-semibold leading-4 text-white">
-                            {it.count}
-                          </span>
-                        )}
-                      </>
+                      >
+                        {it.count}
+                      </span>
+                    )}
+                    {collapsed && it.count !== undefined && it.count > 0 && (
+                      <span className="absolute -right-1 -top-1 grid min-w-4 place-items-center rounded-full bg-white/15 px-1 text-[10px] font-semibold leading-4 text-white">
+                        {it.count}
+                      </span>
                     )}
                   </NavLink>
                 )
