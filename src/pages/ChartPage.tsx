@@ -31,7 +31,7 @@ function AccountDialog({ value, onClose }: { value: { acc: Account; original?: s
     <Dialog open onOpenChange={(o) => { if (!o) { setForm(null); onClose() } }}>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader><DialogTitle>{value.original ? 'แก้ไขบัญชี' : 'เพิ่มบัญชีใหม่'}</DialogTitle></DialogHeader>
-        <DialogBody className="grid grid-cols-2 gap-4">
+        <DialogBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="เลขที่บัญชี" hint={dup ? <span className="text-danger">เลขที่นี้มีอยู่แล้ว</span> : isSystem ? 'บัญชีระบบ แก้ไขเลขที่ไม่ได้' : '3–4 หลัก'}>
             <Input value={f.code} disabled={isSystem} onChange={(e) => set({ code: e.target.value.trim() })} />
           </Field>
@@ -49,7 +49,7 @@ function AccountDialog({ value, onClose }: { value: { acc: Account; original?: s
               <option value="cr">เครดิต</option>
             </Select>
           </Field>
-          <Field label="หมายเหตุ" className="col-span-2">
+          <Field label="หมายเหตุ" className="sm:col-span-2">
             <Input value={f.note ?? ''} onChange={(e) => set({ note: e.target.value || undefined })} />
           </Field>
         </DialogBody>
@@ -76,14 +76,14 @@ function PartyDialog({ value, onClose }: { value: { party: Party; original?: str
     <Dialog open onOpenChange={(o) => { if (!o) { setForm(null); onClose() } }}>
       <DialogContent aria-describedby={undefined}>
         <DialogHeader><DialogTitle>{value.original ? `แก้ไข${label}` : `เพิ่ม${label}`}</DialogTitle></DialogHeader>
-        <DialogBody className="grid grid-cols-2 gap-4">
+        <DialogBody className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="รหัส" hint={dup ? <span className="text-danger">รหัสนี้มีอยู่แล้ว</span> : undefined}>
             <Input value={f.id} disabled={!!value.original} onChange={(e) => set({ id: e.target.value.trim() })} />
           </Field>
           <Field label="เงื่อนไขการค้า">
             <Input value={f.terms} onChange={(e) => set({ terms: e.target.value })} placeholder="2/10, n/30" />
           </Field>
-          <Field label={`ชื่อ${label} (ข้อมูลสมมติเท่านั้น)`} className="col-span-2">
+          <Field label={`ชื่อ${label} (ข้อมูลสมมติเท่านั้น)`} className="sm:col-span-2">
             <Input value={f.name} onChange={(e) => set({ name: e.target.value })} />
           </Field>
         </DialogBody>
@@ -114,7 +114,8 @@ export function ChartPage() {
     const list = parties.filter((p) => p.kind === kind)
     return (
       <Card className="overflow-hidden">
-        <table className="ledger">
+        <div className="overflow-x-auto">
+          <table className="ledger">
           <thead>
             <tr>
               <th className="w-28">รหัส</th>
@@ -143,6 +144,7 @@ export function ChartPage() {
             ))}
           </tbody>
         </table>
+        </div>
       </Card>
     )
   }
@@ -175,7 +177,8 @@ export function ChartPage() {
 
         <TabsContent value="accounts">
           <Card className="overflow-hidden">
-            <table className="ledger no-stripe">
+            <div className="overflow-x-auto">
+              <table className="ledger no-stripe">
               <thead>
                 <tr>
                   <th className="w-28">เลขที่</th>
@@ -224,6 +227,7 @@ export function ChartPage() {
                 )
               })}
             </table>
+            </div>
           </Card>
           <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
             <Lock className="size-3" /> บัญชีระบบใช้เป็นช่องเฉพาะของสมุดรายวัน (เงินสด ลูกหนี้ เจ้าหนี้ ขาย ซื้อ ส่วนลด) จึงลบหรือเปลี่ยนเลขที่ไม่ได้

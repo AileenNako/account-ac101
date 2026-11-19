@@ -108,7 +108,7 @@ export function EntrySheet({
 
   const creditOrDebitBook = (kind: PartyKind) => (
     <>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4">
         <Field label="เลขที่ใบกำกับสินค้า">
           <Input value={form.docNo} onChange={(e) => set({ docNo: e.target.value })} placeholder="เช่น INV-001" />
         </Field>
@@ -116,7 +116,7 @@ export function EntrySheet({
           <MoneyInput value={form.amount} onChange={(amount) => set({ amount })} />
         </Field>
       </div>
-      <div className="grid grid-cols-[1fr_140px] gap-4">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-[1fr_140px] sm:gap-4">
         <Field label={kind === 'creditor' ? 'ชื่อเจ้าหนี้' : 'ชื่อลูกหนี้'}>
           <Combobox
             options={partyOptions(kind)}
@@ -143,17 +143,19 @@ export function EntrySheet({
       </div>
       {form.others.length === 0 && <p className="text-[12.5px] text-muted-foreground">ไม่มี — ใช้เมื่อรายการกระทบบัญชีที่ไม่มีช่องเฉพาะ เช่น ทุน ค่าเช่า</p>}
       {form.others.map((o, i) => (
-        <div key={i} className="grid grid-cols-[1fr_150px_auto] gap-2">
+        <div key={i} className="grid grid-cols-1 gap-2 rounded-lg border border-border/70 p-2 sm:grid-cols-[1fr_140px_auto] sm:border-0 sm:p-0">
           <Combobox
             options={accountOptions(SPECIAL_EXCLUDE[book])}
             value={o.account}
             onChange={(account) => set({ others: form.others.map((x, j) => (j === i ? { ...x, account } : x)) })}
             placeholder="เลือกบัญชี"
           />
-          <MoneyInput id={`other-amt-${i}`} name={`other-amt-${i}`} aria-label={`จำนวนเงินบัญชีอื่น ${i + 1}`} value={o.amount} onChange={(amount) => set({ others: form.others.map((x, j) => (j === i ? { ...x, amount } : x)) })} />
-          <Button size="icon" variant="ghost" aria-label="ลบบรรทัด" onClick={() => set({ others: form.others.filter((_, j) => j !== i) })}>
-            <Trash2 className="text-muted-foreground" />
-          </Button>
+          <div className="flex gap-2 sm:contents">
+            <MoneyInput id={`other-amt-${i}`} name={`other-amt-${i}`} aria-label={`จำนวนเงินบัญชีอื่น ${i + 1}`} value={o.amount} onChange={(amount) => set({ others: form.others.map((x, j) => (j === i ? { ...x, amount } : x)) })} />
+            <Button size="icon" variant="ghost" aria-label="ลบบรรทัด" onClick={() => set({ others: form.others.filter((_, j) => j !== i) })}>
+              <Trash2 className="text-muted-foreground" />
+            </Button>
+          </div>
         </div>
       ))}
     </div>
@@ -177,7 +179,7 @@ export function EntrySheet({
         <Input value={form.docNo} onChange={(e) => set({ docNo: e.target.value })} placeholder="เช่น RV-001" />
       </Field>
       {sideBox('ด้านเดบิต', 'dr', (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="เงินสด (101)">
             <div className="flex gap-1.5">
               <MoneyInput value={form.cash} onChange={(cash) => set({ cash })} />
@@ -194,7 +196,7 @@ export function EntrySheet({
       ))}
       {sideBox('ด้านเครดิต', 'cr', (
         <>
-          <div className="grid grid-cols-[1fr_150px] gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_150px]">
             <Field label="ลูกหนี้ (รับชำระหนี้)">
               <Combobox options={partyOptions('debtor')} value={form.partyId} onChange={(partyId) => set({ partyId })} placeholder="เลือกลูกหนี้" invalid={submitted && !!form.ar && !form.partyId} />
             </Field>
@@ -228,7 +230,7 @@ export function EntrySheet({
       </Field>
       {sideBox('ด้านเดบิต', 'dr', (
         <>
-          <div className="grid grid-cols-[1fr_150px] gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_150px]">
             <Field label="เจ้าหนี้ (จ่ายชำระหนี้)">
               <Combobox options={partyOptions('creditor')} value={form.partyId} onChange={(partyId) => set({ partyId })} placeholder="เลือกเจ้าหนี้" invalid={submitted && !!form.ap && !form.partyId} />
             </Field>
@@ -253,7 +255,7 @@ export function EntrySheet({
         </>
       ))}
       {sideBox('ด้านเครดิต', 'cr', (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="ส่วนลดรับ (503)">
             <MoneyInput value={form.discount} onChange={(discount) => set({ discount })} />
           </Field>
@@ -277,26 +279,28 @@ export function EntrySheet({
         <Input value={form.docNo} onChange={(e) => set({ docNo: e.target.value })} placeholder="เช่น JV-001" />
       </Field>
       <div className="rounded-xl border border-border">
-        <div className="grid grid-cols-[1fr_130px_130px_36px] gap-2 border-b border-border bg-muted/40 px-3 py-2 text-[12px] font-semibold text-muted-foreground">
+        <div className="hidden grid-cols-[1fr_124px_124px_36px] gap-2 border-b border-border bg-muted/40 px-3 py-2 text-[12px] font-semibold text-muted-foreground sm:grid">
           <span>ชื่อบัญชี</span>
           <span className="text-right">เดบิต</span>
           <span className="text-right">เครดิต</span>
           <span />
         </div>
-        <div className="flex flex-col gap-2 p-3">
+        <div className="flex flex-col gap-3 p-3 sm:gap-2">
           {form.lines.map((r, i) => {
             const isControl = r.account === ACC.AR || r.account === ACC.AP
             const upd = (p: Partial<typeof r>) => set({ lines: form.lines.map((x, j) => (j === i ? { ...x, ...p } : x)) })
             return (
-              <div key={i} className="flex flex-col gap-1.5">
-                <div className="grid grid-cols-[1fr_130px_130px_36px] gap-2">
+              <div key={i} className="flex flex-col gap-2 rounded-lg border border-border/70 p-2.5 sm:gap-1.5 sm:border-0 sm:p-0">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_124px_124px_36px]">
                   <Combobox options={accountOptions()} value={r.account} onChange={(account) => upd({ account, partyId: '' })} placeholder="เลือกบัญชี" />
-                  <MoneyInput id={`gen-dr-${i}`} name={`gen-dr-${i}`} aria-label={`เดบิตบรรทัด ${i + 1}`} value={r.dr} onChange={(dr) => upd({ dr })} />
-                  <MoneyInput id={`gen-cr-${i}`} name={`gen-cr-${i}`} aria-label={`เครดิตบรรทัด ${i + 1}`} value={r.cr} onChange={(cr) => upd({ cr })} />
-                  <Button size="icon" variant="ghost" aria-label="ลบบรรทัด" disabled={form.lines.length <= 2}
-                    onClick={() => set({ lines: form.lines.filter((_, j) => j !== i) })}>
-                    <Trash2 className="text-muted-foreground" />
-                  </Button>
+                  <div className="grid grid-cols-[1fr_1fr_auto] gap-2 sm:contents">
+                    <MoneyInput id={`gen-dr-${i}`} name={`gen-dr-${i}`} aria-label={`เดบิตบรรทัด ${i + 1}`} placeholder="เดบิต 0.00" value={r.dr} onChange={(dr) => upd({ dr })} />
+                    <MoneyInput id={`gen-cr-${i}`} name={`gen-cr-${i}`} aria-label={`เครดิตบรรทัด ${i + 1}`} placeholder="เครดิต 0.00" value={r.cr} onChange={(cr) => upd({ cr })} />
+                    <Button size="icon" variant="ghost" aria-label="ลบบรรทัด" disabled={form.lines.length <= 2}
+                      onClick={() => set({ lines: form.lines.filter((_, j) => j !== i) })}>
+                      <Trash2 className="text-muted-foreground" />
+                    </Button>
+                  </div>
                 </div>
                 {isControl && (
                   <div className="ml-4 grid grid-cols-[auto_minmax(0,220px)] items-center gap-2">

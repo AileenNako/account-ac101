@@ -72,8 +72,34 @@ export function LedgerPage() {
           <EmptyState icon={BookOpen} title="ยังไม่มีบัญชีที่มีการเคลื่อนไหว" description="บันทึกรายการในสมุดรายวัน หรือโหลดรายการค้าตัวอย่าง ระบบจะผ่านรายการมาที่นี่โดยอัตโนมัติ" />
         </Card>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-          <Card className="no-print h-fit overflow-hidden lg:sticky lg:top-24">
+        <div className="grid gap-5 lg:grid-cols-[280px_1fr] lg:gap-6">
+          {/* แถบเลือกบัญชีแนวนอนสำหรับมือถือ */}
+          <div className="no-scrollbar no-print -mx-3.5 flex items-center gap-2 overflow-x-auto px-3.5 lg:hidden">
+            {used.map((a) => {
+              const active = !showAll && a.code === selected
+              return (
+                <button
+                  key={a.code}
+                  type="button"
+                  onClick={() => {
+                    if (showAll) document.getElementById(`acc-${a.code}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    else navigate(`/ledger/${a.code}`)
+                  }}
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors',
+                    active
+                      ? 'border-primary bg-primary text-primary-foreground shadow-xs'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  <span className="font-mono text-[11px] opacity-80">{a.code}</span>
+                  <span>{a.name}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <Card className="no-print hidden h-fit overflow-hidden lg:sticky lg:top-24 lg:block">
             <div className="border-b border-border px-4 py-3 text-[13px] font-semibold">บัญชีที่มีการเคลื่อนไหว ({used.length})</div>
             <div className="max-h-[70vh] overflow-y-auto p-2">
               {groups.map((g) => (
@@ -105,7 +131,7 @@ export function LedgerPage() {
             </div>
           </Card>
 
-          <Card className="print-plain p-5">
+          <Card className="print-plain min-w-0 p-3.5 sm:p-5">
             {showAll ? (
               <div className="flex flex-col gap-8">
                 {[...used.map((a) => a.code), ...unknown].map((c) => (

@@ -1,6 +1,6 @@
 import { Printer, Truck, Users } from 'lucide-react'
 import { useState } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { Banner, DocHeader, EmptyState, PageHeader } from '@/components/common'
 import { RunningLedger } from '@/components/ledger/LedgerViews'
 import { Button } from '@/components/ui/button'
@@ -28,6 +28,27 @@ export function SubLedgerPage() {
 
   return (
     <>
+      <div className="no-print mb-5 inline-flex items-center gap-1 rounded-full border border-border bg-card p-1 shadow-2xs">
+        <Link
+          to="/sub/debtor"
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition',
+            isAR ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          <Users className="size-3.5" /> ลูกหนี้รายตัว
+        </Link>
+        <Link
+          to="/sub/creditor"
+          className={cn(
+            'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition',
+            !isAR ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground',
+          )}
+        >
+          <Truck className="size-3.5" /> เจ้าหนี้รายตัว
+        </Link>
+      </div>
+
       <PageHeader
         eyebrow={<>{isAR ? <Users className="size-3.5" /> : <Truck className="size-3.5" />} บัญชีแยกประเภทย่อย</>}
         title={`บัญชีแยกประเภทย่อย${label}`}
@@ -82,6 +103,7 @@ export function SubLedgerPage() {
           <CardHeader>
             <CardTitle>เทียบบัญชีย่อยกับบัญชีคุม</CardTitle>
           </CardHeader>
+          <div className="overflow-x-auto">
           <table className="ledger">
             <thead>
               <tr>
@@ -108,6 +130,7 @@ export function SubLedgerPage() {
               </tr>
             </tfoot>
           </table>
+          </div>
           <div className="p-4">
             {rec.ok ? (
               <Banner level="ok" title="ตรงกัน">

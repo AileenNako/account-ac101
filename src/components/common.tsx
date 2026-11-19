@@ -199,15 +199,15 @@ export function BalanceMeter({ dr, cr, className }: { dr: number; cr: number; cl
         { label: 'รวมเครดิต', v: cr },
         { label: ok ? 'สมดุล' : 'ผลต่าง', v: Math.abs(diff), status: true },
       ].map((c, i) => (
-        <div key={c.label} className={cn('px-4 py-2.5', i > 0 && 'border-l border-current/10')}>
-          <div className="text-[11.5px] font-medium text-muted-foreground">{c.label}</div>
+        <div key={c.label} className={cn('px-2.5 py-2 sm:px-4 sm:py-2.5', i > 0 && 'border-l border-current/10')}>
+          <div className="text-[11px] font-medium text-muted-foreground sm:text-[11.5px]">{c.label}</div>
           <div
             className={cn(
-              'num text-left text-[16px] font-semibold',
+              'num text-left text-[13.5px] font-semibold sm:text-[16px]',
               c.status && (ok ? 'text-success' : dr || cr ? 'text-danger' : 'text-muted-foreground'),
             )}
           >
-            {c.status && ok ? <span className="flex items-center gap-1.5"><CheckCircle2 className="size-4" />{money(dr)}</span> : money(c.v)}
+            {c.status && ok ? <span className="flex items-center gap-1"><CheckCircle2 className="size-3.5 shrink-0 sm:size-4" />{money(dr)}</span> : money(c.v)}
           </div>
         </div>
       ))}

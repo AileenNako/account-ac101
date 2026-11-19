@@ -66,7 +66,7 @@ function useNav(): { title?: string; items: NavItem[] }[] {
       ],
     },
     {
-      title: 'สมุดรายวัน',
+      title: 'สมุดรายวัน 5 เล่ม',
       items: BOOK_ORDER.map((b) => ({
         to: `/journal/${b}`,
         label: BOOKS[b].name,
@@ -108,6 +108,22 @@ function pageTitleOf(pathname: string): string {
   return 'ระบบบัญชี'
 }
 
+function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
+  return (
+    <div
+      className={cn(
+        'grid shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1d3963] to-[#0a1426] ring-1 ring-white/15 shadow-xs',
+        size === 'sm' ? 'size-8 rounded-lg' : 'size-9',
+      )}
+    >
+      <svg viewBox="0 0 32 32" className={size === 'sm' ? 'size-4' : 'size-5'}>
+        <path d="M16 5l9 11-9 11-9-11z" fill="none" stroke="#D4AF6A" strokeWidth="2.1" />
+        <path d="M16 10.5l4.5 5.5-4.5 5.5-4.5-5.5z" fill="#D4AF6A" />
+      </svg>
+    </div>
+  )
+}
+
 function RailTooltip({ label, badge, children }: { label: ReactNode; badge?: ReactNode; children: ReactNode }) {
   return (
     <Tooltip.Root delayDuration={120}>
@@ -133,15 +149,10 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
 
   const brand = (
     <div className={cn('flex items-center gap-3 pb-3.5 pt-4', collapsed ? 'justify-center px-2' : 'px-4')}>
-      <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1b3150] to-[#0b1628] ring-1 ring-white/10">
-        <svg viewBox="0 0 32 32" className="size-5">
-          <path d="M16 5l9 11-9 11-9-11z" fill="none" stroke="#B08D57" strokeWidth="2" />
-          <path d="M16 10.5l4.5 5.5-4.5 5.5-4.5-5.5z" fill="#B08D57" />
-        </svg>
-      </div>
+      <BrandMark />
       {!collapsed && (
         <div className="min-w-0">
-          <div className="truncate text-[14.5px] font-semibold text-white">{company.name}</div>
+          <div className="truncate text-[14.5px] font-semibold tracking-tight text-white">{company.name}</div>
           <div className="text-[11px] text-sidebar-muted">ระบบบัญชีสมุดรายวันเฉพาะ</div>
         </div>
       )}
@@ -149,14 +160,14 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
   )
 
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+    <div className="flex h-full flex-col border-r border-white/[0.06] bg-sidebar text-sidebar-foreground">
       {collapsed ? <RailTooltip label={`${company.name} · งวด ${monthLong(company.periodStart)}`}>{brand}</RailTooltip> : brand}
 
       <nav className={cn('flex-1 overflow-y-auto pb-2', collapsed ? 'px-2.5' : 'px-3')}>
         {groups.map((g, gi) => (
           <div key={gi} className={cn(gi > 0 && (collapsed ? 'mt-3 border-t border-white/10 pt-3' : 'mt-3'))}>
             {!collapsed && g.title && (
-              <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted">{g.title}</div>
+              <div className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-sidebar-muted/90">{g.title}</div>
             )}
             <div className={cn('flex flex-col gap-0.5', collapsed && 'items-center gap-1')}>
               {g.items.map((it) => {
@@ -170,7 +181,7 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
                       cn(
                         'group relative flex items-center transition-colors',
                         collapsed ? 'size-10 justify-center rounded-xl' : 'w-full gap-2.5 rounded-lg px-3 py-1.5 text-[13.5px]',
-                        isActive ? 'bg-sidebar-active font-medium text-white' : 'hover:bg-white/6 hover:text-white',
+                        isActive ? 'bg-sidebar-active font-medium text-white shadow-xs ring-1 ring-white/10' : 'hover:bg-white/[0.06] hover:text-white',
                       )
                     }
                   >
@@ -189,7 +200,7 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
                               <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full ring-2 ring-sidebar" style={{ background: BOOKS[it.dot].color }} />
                             </span>
                           ) : (
-                            <BookDot book={it.dot} className="mx-1 size-2 shrink-0 ring-2 ring-white/10" />
+                            <BookDot book={it.dot} className="mx-1 size-2 shrink-0 ring-2 ring-white/15" />
                           )
                         ) : (
                           <it.icon className={cn('size-[17px] shrink-0', isActive ? 'text-gold' : 'text-sidebar-muted group-hover:text-sidebar-foreground')} />
@@ -199,7 +210,7 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
                           <span
                             className={cn(
                               'min-w-6 rounded-md px-1.5 text-center text-[11px] font-medium',
-                              isActive ? 'bg-white/15 text-white' : 'bg-white/5 text-sidebar-muted',
+                              isActive ? 'bg-white/15 text-white' : 'bg-white/[0.06] text-sidebar-muted',
                             )}
                           >
                             {it.count}
@@ -345,8 +356,9 @@ function StatusPill() {
   return (
     <button
       onClick={() => navigate('/trial')}
+      title={healthy ? 'งบทดลองสมดุล' : err ? 'งบทดลองไม่สมดุล' : `มีคำเตือน ${warnings.length} รายการ`}
       className={cn(
-        'hidden items-center gap-2 rounded-full border px-3 py-1 text-[12.5px] font-medium transition-colors sm:flex',
+        'flex items-center gap-2 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors sm:px-3 sm:text-[12.5px]',
         healthy ? 'border-success/25 bg-success-soft text-success' : err ? 'border-danger/25 bg-danger-soft text-danger' : 'border-warning/25 bg-warning-soft text-warning',
       )}
     >
@@ -354,8 +366,51 @@ function StatusPill() {
         {!healthy && <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60" />}
         <span className="relative inline-flex size-2 rounded-full bg-current" />
       </span>
-      {healthy ? 'งบทดลองสมดุล' : err ? 'งบทดลองไม่สมดุล' : `มีคำเตือน ${warnings.length} รายการ`}
+      <span className="hidden sm:inline">{healthy ? 'งบทดลองสมดุล' : err ? 'งบทดลองไม่สมดุล' : `คำเตือน ${warnings.length}`}</span>
+      <span className="sm:hidden">{healthy ? 'สมดุล' : err ? 'ไม่สมดุล' : `เตือน ${warnings.length}`}</span>
     </button>
+  )
+}
+
+/** แถบเมนูด้านล่างสำหรับมือถือ (lg:hidden) */
+function MobileBottomNav({ onOpenMenu }: { onOpenMenu: () => void }) {
+  const { pathname } = useLocation()
+  const isJournal = pathname.startsWith('/journal')
+  const isLedger = pathname.startsWith('/ledger')
+
+  const tabCls = (active: boolean) =>
+    cn(
+      'flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium transition-colors',
+      active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+    )
+
+  return (
+    <nav
+      aria-label="เมนูหลักมือถือ"
+      className="no-print fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-border bg-card/95 backdrop-blur-md lg:hidden"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+    >
+      <NavLink to="/" end className={({ isActive }) => tabCls(isActive)}>
+        <LayoutDashboard className="size-5" />
+        <span>ภาพรวม</span>
+      </NavLink>
+      <NavLink to="/journal/purchase" className={() => tabCls(isJournal)}>
+        <NotebookPen className="size-5" />
+        <span>สมุด 5 เล่ม</span>
+      </NavLink>
+      <NavLink to="/ledger" className={() => tabCls(isLedger)}>
+        <BookOpen className="size-5" />
+        <span>แยกประเภท</span>
+      </NavLink>
+      <NavLink to="/trial" className={({ isActive }) => tabCls(isActive)}>
+        <Scale className="size-5" />
+        <span>งบทดลอง</span>
+      </NavLink>
+      <button type="button" onClick={onOpenMenu} className={tabCls(false)}>
+        <Menu className="size-5" />
+        <span>เพิ่มเติม</span>
+      </button>
+    </nav>
   )
 }
 
@@ -400,16 +455,16 @@ export function AppLayout() {
       <AnimatePresence>
         {mobileNav && (
           <>
-            <motion.div className="no-print fixed inset-0 z-40 bg-slate-950/50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileNav(false)} />
+            <motion.div className="no-print fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[2px] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileNav(false)} />
             <motion.aside
-              className="no-print fixed inset-y-0 left-0 z-50 w-[264px] lg:hidden"
-              initial={{ x: -280 }}
+              className="no-print fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] shadow-2xl lg:hidden"
+              initial={{ x: -290 }}
               animate={{ x: 0 }}
-              exit={{ x: -280 }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              exit={{ x: -290 }}
+              transition={{ type: 'spring', damping: 30, stiffness: 320 }}
             >
               <Sidebar collapsed={false} onNavigate={() => setMobileNav(false)} />
-              <button className="absolute right-3 top-3 rounded-md p-1 text-white/70 hover:bg-white/10" onClick={() => setMobileNav(false)} aria-label="ปิดเมนู">
+              <button className="absolute right-3 top-3.5 rounded-lg p-1.5 text-white/75 hover:bg-white/10 hover:text-white" onClick={() => setMobileNav(false)} aria-label="ปิดเมนู">
                 <X className="size-4" />
               </button>
             </motion.aside>
@@ -417,40 +472,69 @@ export function AppLayout() {
         )}
       </AnimatePresence>
 
-      <div className={cn('transition-[padding] duration-200', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
-        <header className="no-print sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-card/85 px-4 backdrop-blur-md sm:px-8">
-          <Button size="icon" variant="ghost" className="lg:hidden" onClick={() => setMobileNav(true)} aria-label="เปิดเมนู">
-            <Menu />
-          </Button>
-          <div className="hidden items-center gap-1.5 text-[13px] text-muted-foreground md:flex">
+      <div className={cn('pb-18 transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
+        <header className="no-print sticky top-0 z-20 flex h-15 items-center gap-2.5 border-b border-border/80 bg-card/85 px-3.5 backdrop-blur-md sm:h-16 sm:gap-3 sm:px-8">
+          <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileNav(true)}
+              aria-label="เปิดเมนู"
+              className="grid size-9 shrink-0 place-items-center rounded-lg text-foreground hover:bg-muted"
+            >
+              <Menu className="size-5" />
+            </button>
+            <BrandMark size="sm" />
+            <div className="min-w-0">
+              <div className="truncate text-[14px] font-semibold leading-tight text-foreground">{pageName}</div>
+              <div className="truncate text-[11px] text-muted-foreground">{company.name}</div>
+            </div>
+          </div>
+
+          <div className="hidden items-center gap-1.5 text-[13px] text-muted-foreground lg:flex">
             <span className="font-medium text-foreground">{company.name}</span>
-            <ChevronRight className="size-3.5" />
+            <ChevronRight className="size-3.5 opacity-60" />
             <span>{pageName}</span>
           </div>
+
           <div className="flex-1" />
+
           <button
             onClick={() => setCmdOpen(true)}
-            className="flex h-9 w-full max-w-[260px] items-center gap-2 rounded-lg border border-border bg-background/70 px-3 text-[13px] text-muted-foreground transition hover:border-border-strong hover:text-foreground"
+            aria-label="ค้นหาหน้าหรือคำสั่ง"
+            className="hidden h-9 w-full max-w-[260px] items-center gap-2 rounded-lg border border-border bg-background/80 px-3 text-[13px] text-muted-foreground transition hover:border-border-strong hover:text-foreground md:flex"
           >
             <Search className="size-3.5 shrink-0" />
             <span className="flex-1 truncate text-left">ค้นหาหน้าหรือคำสั่ง...</span>
             <Kbd>Ctrl K</Kbd>
           </button>
+
+          <Button size="icon" variant="ghost" className="md:hidden" onClick={() => setCmdOpen(true)} aria-label="ค้นหาคำสั่ง">
+            <Search className="size-[18px]" />
+          </Button>
+
           <StatusPill />
-          <Button size="icon" variant="ghost" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="สลับโหมดสี">
-            {theme === 'dark' ? <Sun /> : <Moon />}
+
+          <Button
+            size="icon"
+            variant="outline"
+            className="size-9 rounded-lg"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label="สลับโหมดสี"
+            title={theme === 'dark' ? 'สลับเป็นธีมสว่าง' : 'สลับเป็นธีมมืด'}
+          >
+            {theme === 'dark' ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4" />}
           </Button>
         </header>
 
         {testMode && (
-          <div className="no-print flex items-center justify-center gap-2 border-b border-warning/30 bg-warning-soft px-4 py-2 text-[13px] font-medium text-warning">
-            <FlaskConical className="size-4" />
-            โหมดทดสอบเปิดอยู่ — ระบบยอมให้บันทึกรายการที่ไม่สมดุลเพื่อสาธิตการแจ้งเตือน
+          <div className="no-print flex flex-wrap items-center justify-center gap-2 border-b border-warning/30 bg-warning-soft px-4 py-2 text-center text-[12.5px] font-medium text-warning sm:text-[13px]">
+            <FlaskConical className="size-4 shrink-0" />
+            <span>โหมดทดสอบเปิดอยู่ — ระบบยอมให้บันทึกรายการที่ไม่สมดุลเพื่อสาธิตการแจ้งเตือน</span>
             <NavLink to="/settings" className="underline underline-offset-2">ปิดโหมดทดสอบ</NavLink>
           </div>
         )}
 
-        <main className="mx-auto max-w-[1400px] px-4 py-8 sm:px-8">
+        <main className="mx-auto max-w-[1400px] px-3.5 py-5 sm:px-8 sm:py-8">
           <motion.div key={location.pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
             <Outlet />
           </motion.div>
@@ -461,6 +545,7 @@ export function AppLayout() {
         </footer>
       </div>
 
+      <MobileBottomNav onOpenMenu={() => setMobileNav(true)} />
       <CommandMenu open={cmdOpen} onOpenChange={setCmdOpen} />
     </div>
   )

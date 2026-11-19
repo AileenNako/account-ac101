@@ -144,66 +144,66 @@ export function DashboardPage() {
       />
 
       {/* Executive Hero + Right Telemetry */}
-      <div className="relative mb-6 overflow-hidden rounded-2xl bg-[#0f1e33] p-6 text-white shadow-lg sm:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#1e3a5f] opacity-60 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#b08d57] opacity-15 blur-3xl" />
+      <div className="hero-grid relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d1c33] via-[#102441] to-[#0b1628] p-5 text-white shadow-lg ring-1 ring-white/10 sm:p-8">
+        <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#244a7d] opacity-45 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#c9a56e] opacity-15 blur-3xl" />
 
         <div className="relative grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] text-white/85">
-              <Sparkles className="size-3.5 text-[#c9a56e]" /> รายวิชา AC101 · สมุดรายวันเฉพาะ 5 เล่ม
+              <Sparkles className="size-3.5 text-[#d4af6a]" /> รายวิชา AC101 · สมุดรายวันเฉพาะ 5 เล่ม
             </div>
-            <h2 className="text-[22px] font-semibold leading-snug tracking-tight sm:text-[26px]">
+            <h2 className="text-[20px] font-semibold leading-snug tracking-tight sm:text-[26px]">
               บันทึกสมุดรายวัน ผ่านรายการแยกประเภท และงบทดลองอัตโนมัติ
             </h2>
-            <div className="mt-4 inline-flex items-center gap-2.5 rounded-xl border border-[#c9a56e]/40 bg-[#c9a56e]/10 px-4 py-2.5 text-[14.5px] font-medium text-[#e9d3ad]">
-              <Database className="size-4 shrink-0 text-[#c9a56e]" />
+            <div className="mt-4 inline-flex items-center gap-2.5 rounded-xl border border-[#d4af6a]/45 bg-[#d4af6a]/12 px-3.5 py-2.5 text-[14px] font-medium text-[#f0dcb5] sm:px-4 sm:text-[14.5px]">
+              <Database className="size-4 shrink-0 text-[#d4af6a]" />
               <span>กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</span>
             </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Button size="lg" variant="gold" onClick={onLoad}>
+            <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+              <Button size="lg" variant="gold" className="flex-1 sm:flex-none" onClick={onLoad}>
                 <Database /> โหลดตัวอย่าง
               </Button>
-              <Button size="lg" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10" onClick={() => navigate('/journal/receipt?new=1')}>
+              <Button size="lg" variant="outline" className="flex-1 border-white/20 bg-white/5 text-white hover:bg-white/10 sm:flex-none" onClick={() => navigate('/journal/receipt?new=1')}>
                 <Plus /> บันทึกรายการเอง
               </Button>
             </div>
           </div>
 
-          {/* Gentelella-style Right Telemetry Box */}
-          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xs">
-            <div className="mb-3 flex items-center justify-between text-[12.5px]">
-              <span className="font-medium text-white/75">สรุปฐานะการเงินและสมุด 5 เล่ม</span>
-              <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium', tb.balanced ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300')}>
+          {/* Right Telemetry Box */}
+          <div className="rounded-xl border border-white/12 bg-white/[0.05] p-4 backdrop-blur-xs sm:p-5">
+            <div className="mb-3 flex items-center justify-between gap-2 text-[12.5px]">
+              <span className="font-medium text-white/80">สรุปฐานะการเงินและสมุด 5 เล่ม</span>
+              <span className={cn('inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium', tb.balanced ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300')}>
                 <CheckCircle2 className="size-3" /> {entries.length ? (tb.balanced ? 'งบทดลองสมดุล' : 'ไม่สมดุล') : 'รอข้อมูล'}
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-3 border-b border-white/10 pb-4">
+            <div className="grid grid-cols-2 gap-3 border-b border-white/10 pb-3.5 sm:grid-cols-3">
               <div>
                 <div className="text-[11px] text-white/60">สินทรัพย์รวม</div>
-                <div className="num mt-0.5 text-left text-[17px] font-semibold">{money(totalAssets)}</div>
+                <div className="num mt-0.5 text-left text-[15.5px] font-semibold sm:text-[17px]">{money(totalAssets)}</div>
               </div>
               <div>
                 <div className="text-[11px] text-white/60">หนี้สินรวม</div>
-                <div className="num mt-0.5 text-left text-[17px] font-semibold">{money(totalLiab)}</div>
+                <div className="num mt-0.5 text-left text-[15.5px] font-semibold sm:text-[17px]">{money(totalLiab)}</div>
               </div>
-              <div>
+              <div className="col-span-2 sm:col-span-1">
                 <div className="text-[11px] text-white/60">ยอดงบทดลอง</div>
-                <div className="num mt-0.5 text-left text-[17px] font-semibold text-[#e9d3ad]">{money(tb.totalDr)}</div>
+                <div className="num mt-0.5 text-left text-[15.5px] font-semibold text-[#f0dcb5] sm:text-[17px]">{money(tb.totalDr)}</div>
               </div>
             </div>
-            <div className="mt-3.5 grid grid-cols-5 gap-2">
+            <div className="mt-3.5 grid grid-cols-5 gap-1.5 sm:gap-2">
               {byBook.map((b) => (
                 <Link
                   key={b.book}
                   to={`/journal/${b.book}`}
-                  className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-2 text-center transition hover:bg-white/10"
+                  className="rounded-lg border border-white/10 bg-white/[0.04] px-1.5 py-2 text-center transition hover:bg-white/12 sm:px-2"
                 >
-                  <div className="flex items-center justify-center gap-1 text-[11.5px] text-white/75">
+                  <div className="flex items-center justify-center gap-1 text-[11px] text-white/75 sm:text-[11.5px]">
                     <BookDot book={b.book} />
                     <span>{BOOKS[b.book].abbr}.</span>
                   </div>
-                  <div className="mt-0.5 text-[15px] font-semibold">{b.value}</div>
+                  <div className="mt-0.5 text-[14px] font-semibold sm:text-[15px]">{b.value}</div>
                 </Link>
               ))}
             </div>
@@ -358,18 +358,20 @@ export function DashboardPage() {
                   const cashLine = e.lines.find((l) => l.account === ACC.CASH)
                   const amount = e.lines.reduce((s, l) => s + l.dr, 0)
                   return (
-                    <Link key={e.id} to={`/journal/${e.book}?entry=${e.id}`} className="flex items-center gap-4 px-5 py-3.5 transition-colors hover:bg-muted/50">
+                    <Link key={e.id} to={`/journal/${e.book}?entry=${e.id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/50 sm:gap-4 sm:px-5">
                       <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted">
                         {cashLine ? (cashLine.dr ? <ArrowDownLeft className="size-4 text-success" /> : <ArrowUpRight className="size-4 text-[#C2410C]" />) : <FileText className="size-4 text-muted-foreground" />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[14px] font-medium">{e.memo || e.docNo}</div>
-                        <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
-                          {dateShort(e.date)} · <span className="font-mono">{e.docNo}</span>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted-foreground">
+                          <span>{dateShort(e.date)}</span>
+                          {e.docNo && <span className="font-mono">{e.docNo}</span>}
+                          <span className="sm:hidden"><BookTag book={e.book} /></span>
                         </div>
                       </div>
-                      <BookTag book={e.book} />
-                      <div className="num w-28 text-[14px] font-semibold">{money(amount)}</div>
+                      <div className="hidden sm:block"><BookTag book={e.book} /></div>
+                      <div className="num shrink-0 text-[14px] font-semibold sm:w-28">{money(amount)}</div>
                     </Link>
                   )
                 })}

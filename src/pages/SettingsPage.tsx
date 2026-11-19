@@ -48,11 +48,11 @@ export function SettingsPage() {
               <CardDescription>ใช้แสดงในหัวเอกสาร งบทดลอง และการพิมพ์</CardDescription>
             </div>
           </CardHeader>
-          <CardContent className="grid grid-cols-2 gap-4">
-            <Field label="ชื่อกิจการ (สมมติ)" className="col-span-2">
+          <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field label="ชื่อกิจการ (สมมติ)" className="sm:col-span-2">
               <Input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
             </Field>
-            <Field label="ชื่อเจ้าของ (สมมติ)" className="col-span-2">
+            <Field label="ชื่อเจ้าของ (สมมติ)" className="sm:col-span-2">
               <Input value={draft.owner} onChange={(e) => setDraft({ ...draft, owner: e.target.value })} />
             </Field>
             <Field label="วันเริ่มงวด" hint={draft.periodStart ? `พ.ศ. ${dateShort(draft.periodStart)}` : undefined}>
@@ -61,7 +61,7 @@ export function SettingsPage() {
             <Field label="วันสิ้นงวด" hint={draft.periodEnd ? `พ.ศ. ${dateShort(draft.periodEnd)}` : undefined}>
               <Input type="date" value={draft.periodEnd} onChange={(e) => setDraft({ ...draft, periodEnd: e.target.value })} />
             </Field>
-            <div className="col-span-2 flex justify-end">
+            <div className="flex justify-end sm:col-span-2">
               <Button disabled={!validPeriod || !draft.name.trim()} onClick={() => { state.setCompany(draft); toast.success('บันทึกข้อมูลกิจการแล้ว') }}>บันทึก</Button>
             </div>
           </CardContent>

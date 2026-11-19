@@ -30,20 +30,21 @@ export function TrialBalancePage() {
 
       {tb.rows.length > 0 && <WarningList warnings={warnings} className="no-print mb-6" />}
 
-      <Card className="print-plain mx-auto max-w-4xl px-6 py-10 sm:px-12">
-        <DocHeader title="งบทดลอง" className="mb-8" />
+      <Card className="print-plain mx-auto max-w-4xl px-3.5 py-6 sm:px-10 sm:py-10">
+        <DocHeader title="งบทดลอง" className="mb-6 sm:mb-8" />
         {tb.rows.length === 0 ? (
           <EmptyState icon={Scale} title="ยังไม่มียอดคงเหลือ" description="บันทึกรายการในสมุดรายวันหรือโหลดรายการค้าตัวอย่างเพื่อจัดทำงบทดลอง" />
         ) : (
-          <table className="ledger doc-title text-[15px]">
-            <thead>
-              <tr>
-                <th className="w-28 text-center">เลขที่บัญชี</th>
-                <th>ชื่อบัญชี</th>
-                <th className="num w-44">เดบิต</th>
-                <th className="num w-44">เครดิต</th>
-              </tr>
-            </thead>
+          <div className="overflow-x-auto">
+            <table className="ledger doc-title text-[14px] sm:text-[15px]">
+              <thead>
+                <tr>
+                  <th className="w-16 text-center sm:w-28">เลขที่</th>
+                  <th>ชื่อบัญชี</th>
+                  <th className="num w-24 sm:w-44">เดบิต</th>
+                  <th className="num w-24 sm:w-44">เครดิต</th>
+                </tr>
+              </thead>
             <tbody>
               {tb.rows.map((r) => (
                 <tr key={r.code}>
@@ -77,6 +78,7 @@ export function TrialBalancePage() {
               )}
             </tfoot>
           </table>
+          </div>
         )}
       </Card>
     </>

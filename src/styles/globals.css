@@ -3,60 +3,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f6f7fb;
-  --foreground: #111827;
+  --background: #f8f9fb;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --primary: #1e3a5f;
-  --primary-hover: #17304f;
+  --card-elevated: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e5e8ef;
+  --border-strong: #cbd5e1;
+  --primary: #162f54;
+  --primary-hover: #0f2341;
   --primary-foreground: #ffffff;
-  --primary-soft: #e8eef6;
-  --gold: #b08d57;
-  --gold-soft: #f6efe3;
-  --success: #047857;
+  --primary-soft: #eaf0f8;
+  --gold: #b58a44;
+  --gold-soft: #fbf5e8;
+  --success: #059669;
   --success-soft: #ecfdf5;
-  --danger: #b91c1c;
+  --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --warning: #b45309;
+  --warning: #d97706;
   --warning-soft: #fffbeb;
-  --sidebar: #0f1e33;
-  --sidebar-foreground: #c7d2e1;
-  --sidebar-muted: #7a8aa3;
-  --sidebar-active: #1b3150;
+  --sidebar: #0b1628;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-muted: #7c8da6;
+  --sidebar-active: #162947;
   --table-head: #f8fafc;
-  --table-stripe: #fafbfc;
+  --table-stripe: #fafbfd;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0b1220;
-  --foreground: #e5e9f0;
-  --card: #111a2b;
-  --muted: #172236;
-  --muted-foreground: #8d9ab0;
-  --border: #22304a;
-  --border-strong: #2e3e5c;
-  --primary: #6c9bd6;
-  --primary-hover: #82acdf;
-  --primary-foreground: #0b1220;
-  --primary-soft: #1a2a44;
-  --gold: #c9a56e;
-  --gold-soft: #2a2416;
+  --background: #090e18;
+  --foreground: #f1f5f9;
+  --card: #101827;
+  --card-elevated: #152033;
+  --muted: #172235;
+  --muted-foreground: #94a3b8;
+  --border: #1f2d45;
+  --border-strong: #2e405e;
+  --primary: #6ea8ee;
+  --primary-hover: #86b8f4;
+  --primary-foreground: #08101d;
+  --primary-soft: #162640;
+  --gold: #d4af6a;
+  --gold-soft: #272013;
   --success: #34d399;
-  --success-soft: #0f2a22;
+  --success-soft: #0d2922;
   --danger: #f87171;
-  --danger-soft: #2d1416;
+  --danger-soft: #2c1418;
   --warning: #fbbf24;
-  --warning-soft: #2b2312;
-  --sidebar: #070d18;
-  --sidebar-foreground: #c7d2e1;
-  --sidebar-muted: #6b7a93;
-  --sidebar-active: #15233b;
-  --table-head: #142035;
-  --table-stripe: #0f1828;
+  --warning-soft: #292011;
+  --sidebar: #060a12;
+  --sidebar-foreground: #cbd5e1;
+  --sidebar-muted: #64748b;
+  --sidebar-active: #132138;
+  --table-head: #131e31;
+  --table-stripe: #0d1523;
   color-scheme: dark;
 }
 
@@ -67,6 +69,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -97,6 +100,8 @@
   }
   html {
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
   }
   body {
     background: var(--background);
@@ -104,6 +109,7 @@
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.6;
+    overflow-x: hidden;
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -116,6 +122,14 @@
     font-variant-numeric: tabular-nums;
     text-align: right;
     white-space: nowrap;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
   /* ตารางสมุดบัญชีแบบทางการ */
@@ -169,7 +183,7 @@
     right: 0;
     z-index: 2;
     background: var(--card);
-    box-shadow: -4px 0 8px -4px rgba(15, 30, 51, 0.08);
+    box-shadow: -4px 0 10px -4px rgba(15, 23, 42, 0.12);
   }
   .ledger thead .sticky-act {
     background: var(--table-head);
@@ -202,6 +216,13 @@
 
   .doc-title {
     font-family: var(--font-doc);
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
 }
 

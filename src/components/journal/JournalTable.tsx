@@ -310,3 +310,74 @@ export function JournalTable(props: Props) {
     </table>
   )
 }
+
+/** มุมมองการ์ดสำหรับมือถือ — อ่านง่ายทุกบรรทัดเดบิต/เครดิตโดยไม่ต้องเลื่อนตาราง */
+export function JournalCards(props: Props) {
+  const { entries, highlightId, onEdit, onDelete, onTrace } = props
+  const accounts = useBooks((s) => s.accounts)
+  const parties = useBooks((s) => s.parties)
+  const partyName = (id?: string) => parties.find((p) => p.id === id)?.name ?? ''
+
+  return (
+    <div className="divide-y divide-border">
+      {entries.map((e) => {
+        const lines = [...e.lines].sort((a, b) => (b.dr ? 1 : 0) - (a.dr ? 1 : 0))
+        const pl = e.lines.find((l) => l.partyId)
+        return (
+          <div
+            key={e.id}
+            id={`card-${e.id}`}
+            className={cn(
+              'p-4 transition-colors',
+              e.isTest && 'bg-warning-soft/60',
+              e.id === highlightId && 'bg-gold-soft/70',
+            )}
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-muted-foreground">
+                  <span className="font-medium text-foreground">{dateShort(e.date)}</span>
+                  {e.docNo && <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px]">{e.docNo}</span>}
+                  {e.terms && <span>· {e.terms}</span>}
+                  <TestBadge e={e} />
+                </div>
+                <div className="mt-1 text-[14px] font-medium text-foreground">
+                  {pl ? partyName(pl.partyId) : e.memo || '-'}
+                </div>
+                {pl && e.memo && <div className="text-[12.5px] text-muted-foreground">{e.memo}</div>}
+              </div>
+              <div className="flex shrink-0 items-center gap-0.5">
+                <Button size="icon-sm" variant="ghost" aria-label="ดูการผ่านรายการ" onClick={() => onTrace(e)}>
+                  <Eye className="size-4 text-primary" />
+                </Button>
+                <Button size="icon-sm" variant="ghost" aria-label="แก้ไข" onClick={() => onEdit(e)}>
+                  <Pencil className="size-4 text-muted-foreground" />
+                </Button>
+                <Button size="icon-sm" variant="ghost" aria-label="ลบ" onClick={() => onDelete(e)}>
+                  <Trash2 className="size-4 text-danger" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="mt-3 rounded-lg border border-border bg-muted/35 p-2.5 text-[13px]">
+              {lines.map((l, i) => (
+                <div key={i} className="flex items-baseline justify-between gap-2 py-0.5">
+                  <div className={cn('min-w-0 truncate', l.cr ? 'pl-4 text-muted-foreground' : 'font-medium text-foreground')}>
+                    <span className="mr-1.5 font-mono text-[11.5px] text-muted-foreground">{l.account}</span>
+                    {accountName(accounts, l.account)}
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className={cn('text-[10.5px] font-semibold', l.dr ? 'text-primary' : 'text-gold')}>
+                      {l.dr ? 'Dr' : 'Cr'}
+                    </span>
+                    <span className="num font-medium">{moneyBlank(l.dr || l.cr)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
