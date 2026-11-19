@@ -160,16 +160,19 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
   )
 
   return (
-    <div className="flex h-full flex-col border-r border-white/[0.06] bg-sidebar text-sidebar-foreground">
+    <div
+      className="flex h-full flex-col border-r border-white/[0.08] bg-sidebar text-sidebar-foreground"
+      style={{ ['--border' as string]: 'rgba(255,255,255,0.08)' }}
+    >
       {collapsed ? <RailTooltip label={`${company.name} · งวด ${monthLong(company.periodStart)}`}>{brand}</RailTooltip> : brand}
 
-      <nav className={cn('flex-1 overflow-y-auto pb-2', collapsed ? 'px-2.5' : 'px-3')}>
+      <nav className={cn('no-scrollbar flex-1 overflow-y-auto pb-2 pt-1.5', collapsed ? 'px-2.5' : 'px-3')}>
         {groups.map((g, gi) => (
           <div key={gi} className={cn(gi > 0 && (collapsed ? 'mt-3 border-t border-white/10 pt-3' : 'mt-3'))}>
             {!collapsed && g.title && (
               <div className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-wider text-sidebar-muted/90">{g.title}</div>
             )}
-            <div className={cn('flex flex-col gap-0.5', collapsed && 'items-center gap-1')}>
+            <div className={cn('flex flex-col gap-0.5', collapsed && 'items-center gap-1.5')}>
               {g.items.map((it) => {
                 const link = (
                   <NavLink
@@ -179,9 +182,9 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
                     onClick={onNavigate}
                     className={({ isActive }) =>
                       cn(
-                        'group relative flex items-center transition-colors',
+                        'group relative flex items-center border-0 border-transparent outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold/60',
                         collapsed ? 'size-10 justify-center rounded-xl' : 'w-full gap-2.5 rounded-lg px-3 py-1.5 text-[13.5px]',
-                        isActive ? 'bg-sidebar-active font-medium text-white shadow-xs ring-1 ring-white/10' : 'hover:bg-white/[0.06] hover:text-white',
+                        isActive ? 'bg-sidebar-active font-medium text-white' : 'hover:bg-white/[0.07] hover:text-white',
                       )
                     }
                   >
