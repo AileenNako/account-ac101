@@ -485,8 +485,8 @@ export function AppLayout() {
             </button>
             <BrandMark size="sm" />
             <div className="min-w-0">
-              <div className="truncate text-[14px] font-semibold leading-tight text-foreground">{pageName}</div>
-              <div className="truncate text-[11px] text-muted-foreground">{company.name}</div>
+              <div className="truncate py-0.5 text-[14px] font-semibold leading-snug text-foreground">{pageName}</div>
+              <div className="truncate text-[11px] leading-snug text-muted-foreground">{company.name}</div>
             </div>
           </div>
 
