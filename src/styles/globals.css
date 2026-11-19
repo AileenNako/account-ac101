@@ -251,20 +251,60 @@
 .print-only { display: none; }
 
 @media print {
-  @page { size: A4; margin: 14mm; }
+  @page { size: A4 portrait; margin: 12mm; }
   @page landscape { size: A4 landscape; margin: 10mm; }
-  .print-landscape { page: landscape; }
-  .print-landscape .ledger { font-size: 9.5pt; }
-  .print-landscape .ledger th, .print-landscape .ledger td { padding: 5px 6px; }
   :root, .dark {
     --background: #fff; --card: #fff; --foreground: #000; --muted-foreground: #333;
-    --border: #999; --border-strong: #666; --table-head: #fff; --table-stripe: #fff;
+    --border: #999; --border-strong: #555; --table-head: #fff; --table-stripe: #fff;
+    color-scheme: light;
   }
-  body { font-family: var(--font-doc); font-size: 12pt; background: #fff; }
+  html, body {
+    font-family: var(--font-doc);
+    font-size: 11pt;
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  * { transform: none !important; }
   .no-print { display: none !important; }
-  .print-only { display: block; }
-  .print-plain { box-shadow: none !important; border: none !important; padding: 0 !important; }
-  .ledger th { position: static; color: #000; border-bottom: 1px solid #000; }
-  .ledger td { border-bottom: 1px solid #ccc; }
-  main { padding: 0 !important; }
+  .print-only { display: block !important; }
+  .print-block { display: block !important; }
+  .print-root { padding-left: 0 !important; padding-bottom: 0 !important; }
+  .print-main { max-width: none !important; width: 100% !important; padding: 0 !important; margin: 0 !important; }
+  .print-plain { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: none !important; width: 100% !important; }
+  .overflow-x-auto, .overflow-hidden { overflow: visible !important; }
+  .print-landscape { page: landscape; }
+  .ledger {
+    width: 100% !important;
+    font-size: 10.5pt !important;
+    border-collapse: collapse !important;
+  }
+  .ledger thead { display: table-header-group; }
+  .ledger tr { break-inside: avoid; page-break-inside: avoid; }
+  .ledger th {
+    position: static !important;
+    color: #000 !important;
+    background: #fff !important;
+    border-bottom: 1.5px solid #000 !important;
+    padding: 5px 8px !important;
+  }
+  .ledger td {
+    border-bottom: 0.75px solid #cbd5e1 !important;
+    background: #fff !important;
+    padding: 5px 8px !important;
+  }
+  .ledger tfoot td {
+    padding: 6px 8px !important;
+    background: #fff !important;
+  }
+  .print-landscape .ledger { font-size: 8.5pt !important; }
+  .print-landscape .ledger th,
+  .print-landscape .ledger td {
+    padding: 4px 5px !important;
+    min-width: 0 !important;
+  }
 }

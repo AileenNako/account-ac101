@@ -265,7 +265,7 @@ export function JournalPage() {
                 />
               </div>
             )}
-            <div className={cn('overflow-x-auto', !mobileTable && 'hidden md:block print:block')}>
+            <div className={cn('overflow-x-auto', !mobileTable && 'print-block hidden md:block')}>
               <JournalTable
                 book={book}
                 entries={entries}

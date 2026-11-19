@@ -57,7 +57,7 @@ export function SubLedgerPage() {
       />
       <DocHeader className="print-only mb-6" title={`บัญชีแยกประเภทย่อย${label}`} subtitle={`ประจำเดือน ${monthLong(company.periodStart)}`} />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="no-print mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {list.map(({ party, balance }) => {
           const active = current?.party.id === party.id
           const count = sub[party.id]?.length ?? 0
@@ -82,7 +82,7 @@ export function SubLedgerPage() {
         })}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="print-block grid gap-6 xl:grid-cols-[1fr_380px] print:space-y-6">
         <Card className="print-plain overflow-hidden">
           <CardHeader>
             <div>

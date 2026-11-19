@@ -472,7 +472,7 @@ export function AppLayout() {
         )}
       </AnimatePresence>
 
-      <div className={cn('pb-18 transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
+      <div className={cn('print-root pb-18 transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
         <header className="no-print sticky top-0 z-20 flex h-15 items-center gap-2.5 border-b border-border/80 bg-card/85 px-3.5 backdrop-blur-md sm:h-16 sm:gap-3 sm:px-8">
           <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
             <button
@@ -534,7 +534,7 @@ export function AppLayout() {
           </div>
         )}
 
-        <main className="mx-auto max-w-[1400px] px-3.5 py-5 sm:px-8 sm:py-8">
+        <main className="print-main mx-auto max-w-[1400px] px-3.5 py-5 sm:px-8 sm:py-8">
           <motion.div key={location.pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
             <Outlet />
           </motion.div>
