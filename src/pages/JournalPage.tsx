@@ -107,7 +107,7 @@ export function JournalPage() {
     })
   }, [allEntries, book, query, parties])
 
-  if (!book) return <Navigate to="/" replace />
+  if (!book) return <Navigate to="/dashboard" replace />
   const meta = BOOKS[book]
   const guide = GUIDE[book]
   const all = allEntries.filter((e) => e.book === book)
@@ -133,9 +133,9 @@ export function JournalPage() {
                   : 'border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground',
               )}
             >
-              <BookDot book={b} className={active ? 'ring-2 ring-white/40' : undefined} />
+              <BookDot book={b} className={active ? 'ring-2 ring-primary-foreground/40' : undefined} />
               <span>{BOOKS[b].short}</span>
-              <span className={cn('rounded-full px-1.5 py-px text-[11px]', active ? 'bg-white/20 text-white' : 'bg-muted text-muted-foreground')}>
+              <span className={cn('rounded-full px-1.5 py-px text-[11px]', active ? 'bg-primary-foreground/15 text-primary-foreground' : 'bg-muted text-muted-foreground')}>
                 {count}
               </span>
             </Link>
@@ -154,7 +154,7 @@ export function JournalPage() {
             </Button>
             <Button onClick={() => setSheet({ open: true, editing: null })}>
               <Plus /> บันทึกรายการ
-              <Kbd className="ml-1 hidden border-white/30 sm:inline-flex">N</Kbd>
+              <Kbd className="ml-1 hidden border-primary-foreground/30 sm:inline-flex">N</Kbd>
             </Button>
           </>
         }

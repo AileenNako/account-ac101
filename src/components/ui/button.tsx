@@ -13,7 +13,7 @@ const buttonVariants = cva(
         ghost: 'text-foreground hover:bg-muted',
         soft: 'bg-primary-soft text-primary hover:bg-primary-soft/70',
         destructive: 'bg-danger text-white shadow-sm hover:bg-danger/90',
-        gold: 'bg-gold text-white shadow-sm hover:bg-gold/90',
+        gold: 'bg-[#d6b48a] text-[#16161d] font-semibold shadow-sm hover:bg-[#e2c49c]',
         link: 'text-primary underline-offset-4 hover:underline px-0',
       },
       size: {

@@ -4,7 +4,9 @@ import { TooltipProvider } from '@radix-ui/react-tooltip'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { ChartPage } from '@/pages/ChartPage'
 import { DashboardPage } from '@/pages/DashboardPage'
+import { GuidePage } from '@/pages/GuidePage'
 import { JournalPage } from '@/pages/JournalPage'
+import { LandingPage } from '@/pages/LandingPage'
 import { LedgerPage } from '@/pages/LedgerPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 import { SubLedgerPage } from '@/pages/SubLedgerPage'
@@ -17,17 +19,19 @@ export function App() {
     <TooltipProvider delayDuration={200}>
       <HashRouter>
         <Routes>
+          <Route index element={<LandingPage />} />
           <Route element={<AppLayout />}>
-            <Route index element={<DashboardPage />} />
+            <Route path="dashboard" element={<DashboardPage />} />
             <Route path="chart" element={<ChartPage />} />
             <Route path="journal/:book" element={<JournalPage />} />
             <Route path="ledger" element={<LedgerPage />} />
             <Route path="ledger/:code" element={<LedgerPage />} />
             <Route path="sub/:kind" element={<SubLedgerPage />} />
             <Route path="trial" element={<TrialBalancePage />} />
+            <Route path="guide" element={<GuidePage />} />
             <Route path="settings" element={<SettingsPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </HashRouter>
       <Toaster

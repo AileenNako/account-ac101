@@ -22,7 +22,23 @@ function CountUp({ value }: { value: number }) {
   return <>{money(v)}</>
 }
 
-function KpiTile({
+function PillDotChevron() {
+  return (
+    <span className="aileen-pill-dot" aria-hidden="true">
+      <svg viewBox="0 0 12 12" fill="none">
+        <path
+          d="M4.5 2.5 8 6l-3.5 3.5"
+          stroke="#16161d"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  )
+}
+
+function KpiCell({
   label,
   value,
   icon: Icon,
@@ -40,28 +56,28 @@ function KpiTile({
   to: string
 }) {
   return (
-    <Link to={to} className="group block">
-      <Card className="relative h-full overflow-hidden p-5 transition-all group-hover:-translate-y-0.5 group-hover:border-border-strong group-hover:shadow-md">
-        <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: accent }} />
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-medium text-muted-foreground">{label}</span>
-          <span className="grid size-9 place-items-center rounded-xl bg-primary-soft text-primary">
-            <Icon className="size-[18px]" />
-          </span>
+    <Link to={to} className="group relative flex flex-col justify-between p-5 transition-colors hover:bg-primary-soft/45 sm:p-6">
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-2 text-[13px] font-medium text-muted-foreground">
+          <span className="size-2 rounded-full" style={{ background: accent }} />
+          {label}
+        </span>
+        <span className="grid size-8 place-items-center rounded-full border border-border/80 bg-background/80 text-muted-foreground transition-colors group-hover:border-primary/30 group-hover:text-primary">
+          <Icon className="size-4" />
+        </span>
+      </div>
+      <div className="num mt-4 text-left text-[26px] font-semibold leading-none tracking-[-0.025em] text-foreground sm:text-[28px]">
+        <CountUp value={value} />
+      </div>
+      {percent !== undefined && (
+        <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-muted">
+          <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.min(100, Math.max(0, percent))}%`, background: accent }} />
         </div>
-        <div className="num mt-3 text-left text-[26px] font-semibold leading-none tracking-tight">
-          <CountUp value={value} />
-        </div>
-        {percent !== undefined && (
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full transition-all duration-700" style={{ width: `${Math.min(100, Math.max(0, percent))}%`, background: accent }} />
-          </div>
-        )}
-        <div className="mt-2.5 flex items-start justify-between gap-1 text-[12px] leading-snug text-muted-foreground">
-          <span>{hint}</span>
-          <ArrowRight className="size-3 shrink-0 opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
-        </div>
-      </Card>
+      )}
+      <div className="mt-3 flex items-center justify-between gap-2 text-[12px] leading-snug text-muted-foreground">
+        <span className="truncate">{hint}</span>
+        <ArrowRight className="size-3.5 shrink-0 opacity-0 transition group-hover:translate-x-0.5 group-hover:text-primary group-hover:opacity-100" />
+      </div>
     </Link>
   )
 }
@@ -125,85 +141,111 @@ export function DashboardPage() {
     return { book: b, name: BOOKS[b].short, value: count, pct, color: BOOKS[b].color }
   })
   const recent = sortEntries(entries).reverse().slice(0, 6)
-  const grid = theme === 'dark' ? '#22304a' : '#eef0f3'
-  const axis = theme === 'dark' ? '#8d9ab0' : '#6b7280'
+  const grid = theme === 'dark' ? '#29293b' : '#ebe7f2'
+  const axis = theme === 'dark' ? '#a09cb2' : '#666177'
 
   return (
     <>
       <PageHeader
         eyebrow={<><LayoutDashboard className="size-3.5 text-primary" /> {company.name} · งวด {monthLong(company.periodStart)}</>}
-        title="ภาพรวมระบบบัญชี"
+        title={
+          <span className="tracking-[-0.025em]">
+            ภาพรวมระบบบัญชี <span className="text-primary">ไอลีน</span>
+          </span>
+        }
         description="ร้านค้าปลีกประเภทซื้อมาขายไป (ไม่มีภาษีมูลค่าเพิ่ม) · ระบบสินค้าคงเหลือแบบสิ้นงวด"
         actions={
           entries.length > 0 && (
-            <Button variant="outline" onClick={() => navigate('/trial')}>
+            <Button variant="outline" className="rounded-full px-4" onClick={() => navigate('/trial')}>
               <Scale /> งบทดลอง
             </Button>
           )
         }
       />
 
-      {/* Executive Hero + Right Telemetry */}
-      <div className="hero-grid relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d1c33] via-[#102441] to-[#0b1628] p-5 text-white shadow-lg ring-1 ring-white/10 sm:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-[#244a7d] opacity-45 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#c9a56e] opacity-15 blur-3xl" />
+      {/* Editorial Split Hero — ภาษาการออกแบบเดียวกับฉาก Dark Split หน้าแรก */}
+      <div className="relative mb-6 overflow-hidden rounded-3xl bg-[#16161d] text-[#f4f2fa] shadow-[0_20px_50px_-28px_rgba(22,22,29,0.55)] ring-1 ring-[#d6b48a]/22">
+        <div className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-[#7c8cc5] opacity-22 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 left-1/4 size-72 rounded-full bg-[#d6b48a] opacity-14 blur-3xl" />
 
-        <div className="relative grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-center">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[12px] text-white/85">
-              <Sparkles className="size-3.5 text-[#d4af6a]" /> รายวิชา AC101 · สมุดรายวันเฉพาะ 5 เล่ม
+        <div className="relative grid lg:grid-cols-[1.35fr_1fr]">
+          {/* Left editorial column with champagne hairline guide */}
+          <div className="relative p-6 sm:p-8 lg:border-r lg:border-[#d6b48a]/16">
+            <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-[#d6b48a]/30 bg-white/[0.05] py-1 pl-1.5 pr-3.5 text-[12px] text-[#e8e5f2]">
+              <img
+                src={`${import.meta.env.BASE_URL}aileen-logo.png`}
+                alt={company.name}
+                className="size-6 rounded-full bg-[#16161d] object-cover ring-1 ring-[#d6b48a]/65"
+              />
+              <Sparkles className="size-3.5 text-[#d6b48a]" />
+              <span>รายวิชา AC101 · สมุดรายวันเฉพาะ 5 เล่ม</span>
             </div>
-            <h2 className="text-[20px] font-semibold leading-snug tracking-tight sm:text-[26px]">
-              บันทึกสมุดรายวัน ผ่านรายการแยกประเภท และงบทดลองอัตโนมัติ
+
+            <h2 className="text-[22px] font-medium leading-[1.24] tracking-[-0.025em] text-white sm:text-[28px]">
+              บันทึกสมุดรายวัน ผ่านรายการแยกประเภท
+              <br className="hidden sm:block" /> และออกงบทดลอง<span className="text-[#d6b48a]">อัตโนมัติ</span>
             </h2>
-            <div className="mt-4 inline-flex items-center gap-2.5 rounded-xl border border-[#d4af6a]/45 bg-[#d4af6a]/12 px-3.5 py-2.5 text-[14px] font-medium text-[#f0dcb5] sm:px-4 sm:text-[14.5px]">
-              <Database className="size-4 shrink-0 text-[#d4af6a]" />
+
+            <div className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[#d6b48a]/35 bg-[#d6b48a]/10 px-4 py-2 text-[13.5px] font-medium text-[#f2dec1]">
+              <Database className="size-3.5 shrink-0 text-[#d6b48a]" />
               <span>กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</span>
             </div>
-            <div className="mt-5 flex flex-wrap gap-2.5 sm:gap-3">
-              <Button size="lg" variant="gold" className="flex-1 sm:flex-none" onClick={onLoad}>
-                <Database /> โหลดตัวอย่าง
-              </Button>
-              <Button size="lg" variant="outline" className="flex-1 border-white/20 bg-white/5 text-white hover:bg-white/10 sm:flex-none" onClick={() => navigate('/journal/receipt?new=1')}>
-                <Plus /> บันทึกรายการเอง
-              </Button>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onLoad}
+                className="aileen-pill bg-white text-[#16161d] shadow-sm hover:bg-[#f7f5fc]"
+              >
+                โหลดตัวอย่าง
+                <PillDotChevron />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/journal/receipt?new=1')}
+                className="inline-flex h-[46px] items-center gap-2 rounded-full border border-[#cbc7d6]/25 bg-white/[0.05] px-5 text-[14px] font-medium text-white transition hover:border-[#d6b48a]/50 hover:bg-white/10"
+              >
+                <Plus className="size-4 text-[#d6b48a]" /> บันทึกรายการเอง
+              </button>
             </div>
           </div>
 
-          {/* Right Telemetry Box */}
-          <div className="rounded-xl border border-white/12 bg-white/[0.05] p-4 backdrop-blur-xs sm:p-5">
-            <div className="mb-3 flex items-center justify-between gap-2 text-[12.5px]">
-              <span className="font-medium text-white/80">สรุปฐานะการเงินและสมุด 5 เล่ม</span>
-              <span className={cn('inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium', tb.balanced ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300')}>
+          {/* Right ruled telemetry column */}
+          <div className="flex flex-col justify-between border-t border-[#d6b48a]/16 bg-[#111118]/60 p-6 sm:p-8 lg:border-t-0">
+            <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#d6b48a]/14 text-[12.5px]">
+              <span className="font-medium text-[#d6b48a]">สรุปฐานะการเงินและสมุด 5 เล่ม</span>
+              <span className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium', tb.balanced ? 'bg-[#46c88e]/16 text-[#7be0b1]' : 'bg-[#f07b7b]/20 text-[#f5a0a0]')}>
                 <CheckCircle2 className="size-3" /> {entries.length ? (tb.balanced ? 'งบทดลองสมดุล' : 'ไม่สมดุล') : 'รอข้อมูล'}
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-3 border-b border-white/10 pb-3.5 sm:grid-cols-3">
+
+            <div className="grid grid-cols-2 gap-4 py-5 border-b border-[#d6b48a]/14 sm:grid-cols-3">
               <div>
-                <div className="text-[11px] text-white/60">สินทรัพย์รวม</div>
-                <div className="num mt-0.5 text-left text-[15.5px] font-semibold sm:text-[17px]">{money(totalAssets)}</div>
+                <div className="text-[11px] text-[#a09cb2]">สินทรัพย์รวม</div>
+                <div className="num mt-1 text-left text-[16px] font-semibold tracking-tight text-white sm:text-[18px]">{money(totalAssets)}</div>
               </div>
               <div>
-                <div className="text-[11px] text-white/60">หนี้สินรวม</div>
-                <div className="num mt-0.5 text-left text-[15.5px] font-semibold sm:text-[17px]">{money(totalLiab)}</div>
+                <div className="text-[11px] text-[#a09cb2]">หนี้สินรวม</div>
+                <div className="num mt-1 text-left text-[16px] font-semibold tracking-tight text-white sm:text-[18px]">{money(totalLiab)}</div>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <div className="text-[11px] text-white/60">ยอดงบทดลอง</div>
-                <div className="num mt-0.5 text-left text-[15.5px] font-semibold text-[#f0dcb5] sm:text-[17px]">{money(tb.totalDr)}</div>
+                <div className="text-[11px] text-[#a09cb2]">ยอดงบทดลอง</div>
+                <div className="num mt-1 text-left text-[16px] font-semibold tracking-tight text-[#e6cba2] sm:text-[18px]">{money(tb.totalDr)}</div>
               </div>
             </div>
-            <div className="mt-3.5 grid grid-cols-5 gap-1.5 sm:gap-2">
+
+            <div className="mt-4 grid grid-cols-5 divide-x divide-[#d6b48a]/14 overflow-hidden rounded-2xl border border-[#d6b48a]/16 bg-white/[0.03]">
               {byBook.map((b) => (
                 <Link
                   key={b.book}
                   to={`/journal/${b.book}`}
-                  className="rounded-lg border border-white/10 bg-white/[0.04] px-1.5 py-2 text-center transition hover:bg-white/12 sm:px-2"
+                  className="px-1.5 py-2.5 text-center transition hover:bg-white/[0.08] sm:px-2"
                 >
-                  <div className="flex items-center justify-center gap-1 text-[11px] text-white/75 sm:text-[11.5px]">
+                  <div className="flex items-center justify-center gap-1 text-[11px] text-[#cbc7d6]">
                     <BookDot book={b.book} />
                     <span>{BOOKS[b.book].abbr}.</span>
                   </div>
-                  <div className="mt-0.5 text-[14px] font-semibold sm:text-[15px]">{b.value}</div>
+                  <div className="mt-0.5 text-[15px] font-semibold text-white">{b.value}</div>
                 </Link>
               ))}
             </div>
@@ -212,57 +254,73 @@ export function DashboardPage() {
       </div>
 
       {entries.length === 0 ? (
-        <Card>
+        <Card className="bg-card/92 backdrop-blur-xs">
           <EmptyState
             icon={FileText}
             title="ยังไม่มีรายการค้า"
             description="โหลดรายการค้าตัวอย่าง 20 รายการ หรือเริ่มบันทึกรายการเองจากแถบเมนูด้านซ้าย"
-            action={<Button onClick={onLoad}><Database /> โหลดตัวอย่าง</Button>}
+            action={
+              <button type="button" onClick={onLoad} className="aileen-pill bg-foreground text-background">
+                โหลดตัวอย่าง 20 รายการ
+                <PillDotChevron />
+              </button>
+            }
           />
         </Card>
       ) : (
         <>
-          <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <KpiTile
-              label="เงินสดคงเหลือ"
-              value={cash}
-              icon={Wallet}
-              accent="#15803D"
-              percent={cashIn ? Math.round((cash / cashIn) * 100) : 0}
-              hint={`รับ ${money(cashIn)} · จ่าย ${money(cashOut)}`}
-              to={`/ledger/${ACC.CASH}`}
-            />
-            <KpiTile
-              label="ลูกหนี้การค้า"
-              value={ar.control}
-              icon={Users}
-              accent="#2563EB"
-              percent={arPct}
-              hint={`เก็บเงินแล้ว ${arPct}% · ค้าง ${ar.parties.filter((p) => p.balance).length} ราย`}
-              to="/sub/debtor"
-            />
-            <KpiTile
-              label="เจ้าหนี้การค้า"
-              value={ap.control}
-              icon={Truck}
-              accent="#C2410C"
-              percent={apPct}
-              hint={`ชำระหนี้แล้ว ${apPct}% · ค้าง ${ap.parties.filter((p) => p.balance).length} ราย`}
-              to="/sub/creditor"
-            />
-            <KpiTile
-              label="ขายสุทธิ"
-              value={netSales}
-              icon={ArrowUpRight}
-              accent="#B08D57"
-              percent={grossSales ? Math.round((netSales / grossSales) * 100) : 0}
-              hint={`รวม ${money(grossSales)} · หัก ${money(salesAdj)}`}
-              to={`/ledger/${ACC.SALES}`}
-            />
-          </div>
+          {/* 4-Column Architectural Hairline KPI Strip (DNA เดียวกับกริด 4×2 หน้าแรก) */}
+          <Card className="mb-6 overflow-hidden bg-card/94 backdrop-blur-xs">
+            <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x">
+              <div className="border-border sm:border-b sm:border-r xl:border-b-0 xl:border-r-0">
+                <KpiCell
+                  label="เงินสดคงเหลือ"
+                  value={cash}
+                  icon={Wallet}
+                  accent="#228757"
+                  percent={cashIn ? Math.round((cash / cashIn) * 100) : 0}
+                  hint={`รับ ${money(cashIn)} · จ่าย ${money(cashOut)}`}
+                  to={`/ledger/${ACC.CASH}`}
+                />
+              </div>
+              <div className="border-border sm:border-b xl:border-b-0">
+                <KpiCell
+                  label="ลูกหนี้การค้า"
+                  value={ar.control}
+                  icon={Users}
+                  accent="#5468B8"
+                  percent={arPct}
+                  hint={`เก็บเงินแล้ว ${arPct}% · ค้าง ${ar.parties.filter((p) => p.balance).length} ราย`}
+                  to="/sub/debtor"
+                />
+              </div>
+              <div className="border-border sm:border-r xl:border-r-0">
+                <KpiCell
+                  label="เจ้าหนี้การค้า"
+                  value={ap.control}
+                  icon={Truck}
+                  accent="#C4644A"
+                  percent={apPct}
+                  hint={`ชำระหนี้แล้ว ${apPct}% · ค้าง ${ap.parties.filter((p) => p.balance).length} ราย`}
+                  to="/sub/creditor"
+                />
+              </div>
+              <div>
+                <KpiCell
+                  label="ขายสุทธิ"
+                  value={netSales}
+                  icon={ArrowUpRight}
+                  accent="#B58D58"
+                  percent={grossSales ? Math.round((netSales / grossSales) * 100) : 0}
+                  hint={`รวม ${money(grossSales)} · หัก ${money(salesAdj)}`}
+                  to={`/ledger/${ACC.SALES}`}
+                />
+              </div>
+            </div>
+          </Card>
 
           <div className="mb-6 grid gap-6 xl:grid-cols-3">
-            <Card className="xl:col-span-2">
+            <Card className="min-w-0 bg-card/94 backdrop-blur-xs xl:col-span-2">
               <CardHeader className="flex-wrap">
                 <div>
                   <CardTitle>เงินสดรับ–จ่ายรายสัปดาห์</CardTitle>
@@ -279,12 +337,12 @@ export function DashboardPage() {
                   <BarChart data={weekly} barGap={6} margin={{ left: 8, right: 8 }}>
                     <defs>
                       <linearGradient id="cashInGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#16A34A" />
-                        <stop offset="100%" stopColor="#15803D" stopOpacity={0.75} />
+                        <stop offset="0%" stopColor="#2EA06B" />
+                        <stop offset="100%" stopColor="#1E8253" stopOpacity={0.78} />
                       </linearGradient>
                       <linearGradient id="cashOutGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#EA580C" />
-                        <stop offset="100%" stopColor="#C2410C" stopOpacity={0.75} />
+                        <stop offset="0%" stopColor="#D67A5E" />
+                        <stop offset="100%" stopColor="#C4644A" stopOpacity={0.78} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid vertical={false} stroke={grid} strokeDasharray="3 3" />
@@ -345,7 +403,7 @@ export function DashboardPage() {
           </div>
 
           <div className="grid gap-6 xl:grid-cols-3">
-            <Card className="xl:col-span-2">
+            <Card className="min-w-0 bg-card/94 backdrop-blur-xs xl:col-span-2">
               <CardHeader>
                 <div>
                   <CardTitle>รายการค้าล่าสุด</CardTitle>
@@ -360,7 +418,7 @@ export function DashboardPage() {
                   return (
                     <Link key={e.id} to={`/journal/${e.book}?entry=${e.id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-muted/50 sm:gap-4 sm:px-5">
                       <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted">
-                        {cashLine ? (cashLine.dr ? <ArrowDownLeft className="size-4 text-success" /> : <ArrowUpRight className="size-4 text-[#C2410C]" />) : <FileText className="size-4 text-muted-foreground" />}
+                        {cashLine ? (cashLine.dr ? <ArrowDownLeft className="size-4 text-success" /> : <ArrowUpRight className="size-4 text-[#C4644A]" />) : <FileText className="size-4 text-muted-foreground" />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[14px] font-medium">{e.memo || e.docNo}</div>
@@ -401,7 +459,10 @@ export function DashboardPage() {
                     <span className="num shrink-0 font-semibold text-foreground">{money(ap.control)} = {money(ap.subTotal)}</span>
                   </div>
                 </div>
-                <Button variant="outline" onClick={() => navigate('/trial')}>เปิดงบทดลองฉบับเต็ม <ArrowRight /></Button>
+                <button type="button" onClick={() => navigate('/trial')} className="aileen-pill w-full justify-start bg-foreground text-background hover:opacity-92">
+                  เปิดงบทดลองฉบับเต็ม
+                  <PillDotChevron />
+                </button>
               </CardContent>
             </Card>
           </div>

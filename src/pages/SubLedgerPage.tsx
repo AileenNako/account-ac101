@@ -16,7 +16,7 @@ export function SubLedgerPage() {
   const company = useBooks((s) => s.company)
   const { arSub, apSub, ar, ap } = useLedger()
   const [selected, setSelected] = useState<string | null>(null)
-  if (kindParam !== 'debtor' && kindParam !== 'creditor') return <Navigate to="/" replace />
+  if (kindParam !== 'debtor' && kindParam !== 'creditor') return <Navigate to="/dashboard" replace />
   const kind = kindParam as PartyKind
   const isAR = kind === 'debtor'
   const sub = isAR ? arSub : apSub

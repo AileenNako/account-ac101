@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Database,
   FlaskConical,
+  HelpCircle,
   LayoutDashboard,
   ListTree,
   Menu,
@@ -28,7 +29,7 @@ import {
 } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState, type ComponentType, type ReactNode } from 'react'
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { BookDot } from '@/components/common'
 import { Button } from '@/components/ui/button'
@@ -61,7 +62,7 @@ function useNav(): { title?: string; items: NavItem[] }[] {
   return [
     {
       items: [
-        { to: '/', label: 'ภาพรวม', icon: LayoutDashboard },
+        { to: '/dashboard', label: 'ภาพรวม', icon: LayoutDashboard },
         { to: '/chart', label: 'ผังบัญชีและทะเบียน', icon: ListTree },
       ],
     },
@@ -87,6 +88,7 @@ function useNav(): { title?: string; items: NavItem[] }[] {
       title: 'รายงานและระบบ',
       items: [
         { to: '/trial', label: 'งบทดลอง', icon: Scale },
+        { to: '/guide', label: 'วิธีใช้งาน', icon: HelpCircle },
         { to: '/settings', label: 'ข้อมูลและการทดสอบ', icon: Settings2 },
       ],
     },
@@ -94,7 +96,7 @@ function useNav(): { title?: string; items: NavItem[] }[] {
 }
 
 function pageTitleOf(pathname: string): string {
-  if (pathname === '/') return 'ภาพรวม'
+  if (pathname === '/' || pathname === '/dashboard') return 'ภาพรวม'
   if (pathname === '/chart') return 'ผังบัญชีและทะเบียน'
   if (pathname.startsWith('/journal/')) {
     const b = pathname.split('/')[2] as Book
@@ -104,23 +106,21 @@ function pageTitleOf(pathname: string): string {
   if (pathname === '/sub/debtor') return 'บัญชีแยกประเภทย่อยลูกหนี้'
   if (pathname === '/sub/creditor') return 'บัญชีแยกประเภทย่อยเจ้าหนี้'
   if (pathname === '/trial') return 'งบทดลอง'
+  if (pathname === '/guide') return 'วิธีใช้งาน'
   if (pathname === '/settings') return 'ข้อมูลและการทดสอบ'
   return 'ระบบบัญชี'
 }
 
-function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
+function BrandMark({ size = 'md', alt = '' }: { size?: 'sm' | 'md' | 'lg'; alt?: string }) {
   return (
-    <div
+    <img
+      src={`${import.meta.env.BASE_URL}aileen-logo.png`}
+      alt={alt}
       className={cn(
-        'grid shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#1d3963] to-[#0a1426] ring-1 ring-white/15 shadow-xs',
-        size === 'sm' ? 'size-8 rounded-lg' : 'size-9',
+        'shrink-0 bg-[#16161d] object-cover ring-1 ring-[#d6b48a]/45 shadow-xs',
+        size === 'sm' ? 'size-8 rounded-xl' : size === 'lg' ? 'size-12 rounded-2xl' : 'size-10 rounded-xl',
       )}
-    >
-      <svg viewBox="0 0 32 32" className={size === 'sm' ? 'size-4' : 'size-5'}>
-        <path d="M16 5l9 11-9 11-9-11z" fill="none" stroke="#D4AF6A" strokeWidth="2.1" />
-        <path d="M16 10.5l4.5 5.5-4.5 5.5-4.5-5.5z" fill="#D4AF6A" />
-      </svg>
-    </div>
+    />
   )
 }
 
@@ -147,18 +147,22 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
   const groups = useNav()
   const company = useBooks((s) => s.company)
   const testMode = useBooks((s) => s.testMode)
-  const isItemActive = (to: string) => (to === '/' ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`))
+  const isItemActive = (to: string) => (to === '/dashboard' ? pathname === '/dashboard' : pathname === to || pathname.startsWith(`${to}/`))
 
   const brand = (
-    <div className={cn('flex items-center gap-3 pb-3.5 pt-4', collapsed ? 'justify-center px-2' : 'px-4')}>
-      <BrandMark />
+    <Link
+      to="/"
+      title="กลับหน้าแรก"
+      className={cn('flex items-center gap-3 pb-3.5 pt-4 transition-opacity hover:opacity-90', collapsed ? 'justify-center px-2' : 'px-4')}
+    >
+      <BrandMark alt={collapsed ? company.name : ''} />
       {!collapsed && (
         <div className="min-w-0">
           <div className="truncate text-[14.5px] font-semibold tracking-tight text-white">{company.name}</div>
           <div className="text-[11px] text-sidebar-muted">ระบบบัญชีสมุดรายวันเฉพาะ</div>
         </div>
       )}
-    </div>
+    </Link>
   )
 
   return (
@@ -181,7 +185,7 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
                   <NavLink
                     key={it.to}
                     to={it.to}
-                    end={it.to === '/'}
+                    end={it.to === '/dashboard'}
                     onClick={onNavigate}
                     className={cn(
                       'group relative flex items-center border-0 border-transparent outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold/60',
@@ -240,12 +244,12 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
 
       <div className={cn('border-t border-white/10 p-3', collapsed && 'flex flex-col items-center gap-2 p-2.5')}>
         {!collapsed ? (
-          <div className="mb-2 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <div className="mb-2 rounded-xl border border-[#d6b48a]/20 bg-gradient-to-br from-white/[0.04] to-[#7c8cc5]/[0.06] p-3">
             <div className="text-[11px] text-sidebar-muted">งวดบัญชี</div>
             <div className="text-[13px] font-medium text-white">{monthLong(company.periodStart)}</div>
             <div className="mt-1.5 flex items-center gap-1.5 text-[11.5px]">
               {testMode ? (
-                <span className="flex items-center gap-1.5 text-amber-300">
+                <span className="flex items-center gap-1.5 text-[#eab668]">
                   <FlaskConical className="size-3.5" /> โหมดทดสอบเปิดอยู่
                 </span>
               ) : (
@@ -256,7 +260,7 @@ function Sidebar({ collapsed, onToggle, onNavigate }: { collapsed: boolean; onTo
         ) : (
           testMode && (
             <RailTooltip label="โหมดทดสอบเปิดอยู่">
-              <NavLink to="/settings" className="grid size-9 place-items-center rounded-lg bg-amber-500/15 text-amber-300">
+              <NavLink to="/settings" className="grid size-9 place-items-center rounded-lg bg-[#eab668]/15 text-[#eab668]">
                 <FlaskConical className="size-4" />
               </NavLink>
             </RailTooltip>
@@ -381,7 +385,7 @@ function MobileBottomNav({ onOpenMenu }: { onOpenMenu: () => void }) {
   const tabCls = (active: boolean) =>
     cn(
       'flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium transition-colors',
-      active ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
+      active ? 'text-primary [&_svg]:rounded-full [&_svg]:bg-primary-soft [&_svg]:px-2 [&_svg]:py-0.5 [&_svg]:w-10 [&_svg]:h-6' : 'text-muted-foreground hover:text-foreground',
     )
 
   return (
@@ -390,7 +394,7 @@ function MobileBottomNav({ onOpenMenu }: { onOpenMenu: () => void }) {
       className="no-print fixed inset-x-0 bottom-0 z-30 flex items-stretch border-t border-border bg-card/95 backdrop-blur-md lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      <NavLink to="/" end className={({ isActive }) => tabCls(isActive)}>
+      <NavLink to="/dashboard" end className={({ isActive }) => tabCls(isActive)}>
         <LayoutDashboard className="size-5" />
         <span>ภาพรวม</span>
       </NavLink>
@@ -447,7 +451,7 @@ export function AppLayout() {
   const pageName = pageTitleOf(location.pathname)
 
   return (
-    <div className="min-h-screen">
+    <div className="app-atmo min-h-screen overflow-x-clip">
       <aside className={cn('no-print fixed inset-y-0 left-0 z-30 hidden transition-[width] duration-200 lg:block', collapsed ? 'w-[72px]' : 'w-[248px]')}>
         <Sidebar collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
       </aside>
@@ -455,7 +459,7 @@ export function AppLayout() {
       <AnimatePresence>
         {mobileNav && (
           <>
-            <motion.div className="no-print fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[2px] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileNav(false)} />
+            <motion.div className="no-print fixed inset-0 z-40 bg-[#101016]/60 backdrop-blur-[2px] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileNav(false)} />
             <motion.aside
               className="no-print fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] shadow-2xl lg:hidden"
               initial={{ x: -290 }}
@@ -472,76 +476,100 @@ export function AppLayout() {
         )}
       </AnimatePresence>
 
-      <div className={cn('print-root pb-18 transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
-        <header className="no-print sticky top-0 z-20 flex h-15 items-center gap-2.5 border-b border-border/80 bg-card/85 px-3.5 backdrop-blur-md sm:h-16 sm:gap-3 sm:px-8">
-          <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileNav(true)}
-              aria-label="เปิดเมนู"
-              className="grid size-9 shrink-0 place-items-center rounded-lg text-foreground hover:bg-muted"
-            >
-              <Menu className="size-5" />
-            </button>
-            <BrandMark size="sm" />
-            <div className="min-w-0">
-              <div className="truncate -mt-1 pt-1.5 text-[14px] font-semibold leading-relaxed text-foreground">{pageName}</div>
-              <div className="truncate -mt-1 text-[11px] leading-relaxed text-muted-foreground">{company.name}</div>
+      <div className={cn('print-root pb-20 transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
+        {/* Floating Pill Header — เชื่อมภาษาการออกแบบกับแถบเมนูแคปซูลหน้าแรก */}
+        <div className="no-print sticky top-0 z-20 mx-auto max-w-[1400px] px-3 pt-3 sm:px-8 sm:pt-4">
+          <header className="flex h-14 items-center gap-2 rounded-full border border-border/80 bg-card/92 px-3 shadow-[0_1px_0_rgba(22,22,29,0.04),0_12px_28px_-18px_rgba(22,22,29,0.28)] backdrop-blur-md sm:h-[58px] sm:gap-3 sm:px-5">
+            <div className="flex min-w-0 items-center gap-2 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setMobileNav(true)}
+                aria-label="เปิดเมนู"
+                className="grid size-9 shrink-0 place-items-center rounded-full text-foreground hover:bg-muted"
+              >
+                <Menu className="size-5" />
+              </button>
+              <Link to="/" className="shrink-0" title="กลับหน้าแรก">
+                <BrandMark size="sm" />
+              </Link>
+              <div className="min-w-0">
+                <div className="truncate -mt-1 pt-1.5 text-[13.5px] font-semibold leading-relaxed text-foreground">{pageName}</div>
+                <div className="truncate -mt-1 text-[10.5px] leading-relaxed text-muted-foreground">{company.name}</div>
+              </div>
             </div>
-          </div>
 
-          <div className="hidden items-center gap-1.5 text-[13px] text-muted-foreground lg:flex">
-            <span className="font-medium text-foreground">{company.name}</span>
-            <ChevronRight className="size-3.5 opacity-60" />
-            <span>{pageName}</span>
-          </div>
+            <div className="hidden items-center gap-2 text-[13px] text-muted-foreground lg:flex">
+              <Link to="/" className="font-medium text-foreground transition-opacity hover:opacity-65">
+                {company.name}
+              </Link>
+              <ChevronRight className="size-3.5 opacity-50" />
+              <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[12.5px] font-medium text-primary">{pageName}</span>
+            </div>
 
-          <div className="flex-1" />
+            <div className="flex-1" />
 
-          <button
-            onClick={() => setCmdOpen(true)}
-            aria-label="ค้นหาหน้าหรือคำสั่ง"
-            className="hidden h-9 w-full max-w-[260px] items-center gap-2 rounded-lg border border-border bg-background/80 px-3 text-[13px] text-muted-foreground transition hover:border-border-strong hover:text-foreground md:flex"
-          >
-            <Search className="size-3.5 shrink-0" />
-            <span className="flex-1 truncate text-left">ค้นหาหน้าหรือคำสั่ง...</span>
-            <Kbd>Ctrl K</Kbd>
-          </button>
+            <button
+              onClick={() => setCmdOpen(true)}
+              aria-label="ค้นหาหน้าหรือคำสั่ง"
+              className="hidden h-9 w-full max-w-[250px] items-center gap-2 rounded-full border border-border bg-background/75 px-3.5 text-[13px] text-muted-foreground transition hover:border-border-strong hover:text-foreground md:flex"
+            >
+              <Search className="size-3.5 shrink-0" />
+              <span className="flex-1 truncate text-left">ค้นหาหน้าหรือคำสั่ง...</span>
+              <Kbd>Ctrl K</Kbd>
+            </button>
 
-          <Button size="icon" variant="ghost" className="md:hidden" onClick={() => setCmdOpen(true)} aria-label="ค้นหาคำสั่ง">
-            <Search className="size-[18px]" />
-          </Button>
+            <Button size="icon" variant="ghost" className="rounded-full md:hidden" onClick={() => setCmdOpen(true)} aria-label="ค้นหาคำสั่ง">
+              <Search className="size-[18px]" />
+            </Button>
 
-          <StatusPill />
+            <StatusPill />
 
-          <Button
-            size="icon"
-            variant="outline"
-            className="size-9 rounded-lg"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label="สลับโหมดสี"
-            title={theme === 'dark' ? 'สลับเป็นธีมสว่าง' : 'สลับเป็นธีมมืด'}
-          >
-            {theme === 'dark' ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4" />}
-          </Button>
-        </header>
+            <Button
+              size="icon"
+              variant="outline"
+              className="size-9 rounded-full"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              aria-label="สลับโหมดสี"
+              title={theme === 'dark' ? 'สลับเป็นธีมสว่าง' : 'สลับเป็นธีมมืด'}
+            >
+              {theme === 'dark' ? <Sun className="size-4 text-[#d6b48a]" /> : <Moon className="size-4 text-primary" />}
+            </Button>
+          </header>
+        </div>
 
         {testMode && (
-          <div className="no-print flex flex-wrap items-center justify-center gap-2 border-b border-warning/30 bg-warning-soft px-4 py-2 text-center text-[12.5px] font-medium text-warning sm:text-[13px]">
-            <FlaskConical className="size-4 shrink-0" />
-            <span>โหมดทดสอบเปิดอยู่ — ระบบยอมให้บันทึกรายการที่ไม่สมดุลเพื่อสาธิตการแจ้งเตือน</span>
-            <NavLink to="/settings" className="underline underline-offset-2">ปิดโหมดทดสอบ</NavLink>
+          <div className="no-print mx-auto mt-3 max-w-[1400px] px-3 sm:px-8">
+            <div className="flex flex-wrap items-center justify-center gap-2 rounded-full border border-warning/30 bg-warning-soft px-4 py-1.5 text-center text-[12.5px] font-medium text-warning sm:text-[13px]">
+              <FlaskConical className="size-4 shrink-0" />
+              <span>โหมดทดสอบเปิดอยู่ — ระบบยอมให้บันทึกรายการที่ไม่สมดุลเพื่อสาธิตการแจ้งเตือน</span>
+              <NavLink to="/settings" className="underline underline-offset-2">ปิดโหมดทดสอบ</NavLink>
+            </div>
           </div>
         )}
 
-        <main className="print-main mx-auto max-w-[1400px] px-3.5 py-5 sm:px-8 sm:py-8">
-          <motion.div key={location.pathname} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18, ease: 'easeOut' }}>
+        <main className="print-main mx-auto max-w-[1400px] px-3.5 py-5 sm:px-8 sm:py-7">
+          <motion.div key={location.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.22, 0.7, 0.2, 1] }}>
             <Outlet />
           </motion.div>
         </main>
 
-        <footer className="no-print mx-auto max-w-[1400px] px-4 pb-8 text-[12px] text-muted-foreground sm:px-8">
-          งานรายวิชา AC101 การบัญชีเบื้องต้น · ข้อมูลทั้งหมดเป็นข้อมูลสมมติ · พัฒนาโดยใช้ AI ช่วย (เปิดเผยตามแบบบันทึกการใช้ AI)
+        <footer className="no-print mx-auto max-w-[1400px] px-4 pb-8 pt-2 sm:px-8">
+          <div className="flex flex-col gap-2 border-t border-border/70 pt-4 text-[12px] text-muted-foreground md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="font-semibold text-foreground">จัดทำโดยกลุ่มที่ 4 A1</span>
+              <span className="opacity-45">·</span>
+              <span>
+                นายเตชินท์ จันทร์ชูวงษ์ <span className="num text-foreground/85">2610211100016</span>
+              </span>
+              <span className="opacity-45">·</span>
+              <span>
+                นายวิวิธชัย สินสอน <span className="num text-foreground/85">2610211100003</span>
+              </span>
+            </div>
+            <div className="text-[11.5px] text-muted-foreground/85">
+              งานรายวิชา AC101 การบัญชีเบื้องต้น · ข้อมูลสมมติทั้งหมด · พัฒนาโดยใช้ AI ช่วย (เปิดเผยตามแบบบันทึกการใช้ AI)
+            </div>
+          </div>
         </footer>
       </div>
 

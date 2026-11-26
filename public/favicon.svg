@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0F1E33"/><path d="M16 6l8 10-8 10-8-10z" fill="none" stroke="#B08D57" stroke-width="2.2"/><path d="M16 11l4 5-4 5-4-5z" fill="#B08D57"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#16161D"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="14.75" stroke="#D6B48A" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Soft periwinkle glow -->
+  <circle cx="32" cy="30" r="20" fill="#7C8CC5" fill-opacity="0.14"/>
+  <!-- 4-petal lavender hairpin accent (top-right) -->
+  <g transform="translate(45 18) rotate(14)">
+    <path d="M0 -8 C3 -4 3 -1 0 0 C-3 -1 -3 -4 0 -8Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="1"/>
+    <path d="M8 0 C4 3 1 3 0 0 C1 -3 4 -3 8 0Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="1"/>
+    <path d="M0 8 C-3 4 -3 1 0 0 C3 1 3 4 0 8Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="1"/>
+    <path d="M-8 0 C-4 -3 -1 -3 0 0 C-1 3 -4 3 -8 0Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="1"/>
+  </g>
+  <!-- Champagne-gold round glasses & pearl chain -->
+  <circle cx="22.5" cy="37" r="9.5" stroke="#D6B48A" stroke-width="2.2" fill="#232436" fill-opacity="0.7"/>
+  <circle cx="41.5" cy="37" r="9.5" stroke="#D6B48A" stroke-width="2.2" fill="#232436" fill-opacity="0.7"/>
+  <path d="M32 36.2 C31.4 34.4 32.6 34.4 32 36.2" stroke="#D6B48A" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="31.5" y1="36.2" x2="32.5" y2="36.2" stroke="#D6B48A" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Periwinkle lens glints -->
+  <path d="M18.5 33.5 A6 6 0 0 1 23 31" stroke="#8C9CD6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M37.5 33.5 A6 6 0 0 1 42 31" stroke="#8C9CD6" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Delicate pearl chain drop -->
+  <path d="M51 37 Q53 47 47 52" stroke="#D6B48A" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <circle cx="47" cy="52" r="2.2" fill="#F2E4C8"/>
+</svg>

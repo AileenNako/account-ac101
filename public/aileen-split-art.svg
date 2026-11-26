@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" fill="none">
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#111118"/>
+      <stop offset="50%" stop-color="#16161D"/>
+      <stop offset="100%" stop-color="#1E1F2E"/>
+    </linearGradient>
+    <radialGradient id="periGlow" cx="0.65" cy="0.24" r="0.58">
+      <stop offset="0%" stop-color="#7C8CC5" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#4B5C96" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#16161D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="0.35" cy="0.72" r="0.45">
+      <stop offset="0%" stop-color="#D6B48A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#16161D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="100%" stop-color="#E7DFD2"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="0" y1="0.2" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#EBE3D5"/>
+      <stop offset="100%" stop-color="#FBF8F2"/>
+    </linearGradient>
+    <linearGradient id="penBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8C9CD6"/>
+      <stop offset="100%" stop-color="#4B5C96"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0DEC2"/>
+      <stop offset="50%" stop-color="#D6B48A"/>
+      <stop offset="100%" stop-color="#9A7648"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian slate surface + ambient glows -->
+  <rect width="800" height="1200" fill="url(#desk)"/>
+  <rect width="800" height="1200" fill="url(#periGlow)"/>
+  <rect width="800" height="1200" fill="url(#goldGlow)"/>
+
+  <!-- Subtle architectural grid lines -->
+  <g stroke="#CBC7D6" stroke-opacity="0.06" stroke-width="1">
+    <line x1="160" y1="0" x2="160" y2="1200"/>
+    <line x1="400" y1="0" x2="400" y2="1200"/>
+    <line x1="640" y1="0" x2="640" y2="1200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+    <line x1="0" y1="900" x2="800" y2="900"/>
+  </g>
+
+  <!-- Receding stacks of stationery notebooks (top half) -->
+  <g opacity="0.55">
+    <rect x="275" y="130" width="250" height="58" rx="6" fill="#2A2A3B" stroke="#CBC7D6" stroke-opacity="0.18"/>
+    <rect x="295" y="114" width="210" height="44" rx="5" fill="#B59F96" fill-opacity="0.45"/>
+  </g>
+  <g opacity="0.75">
+    <rect x="225" y="235" width="350" height="84" rx="8" fill="#232436" stroke="#7C8CC5" stroke-opacity="0.28"/>
+    <rect x="255" y="218" width="290" height="56" rx="6" fill="#B59F96" fill-opacity="0.72"/>
+    <line x1="275" y1="246" x2="430" y2="246" stroke="#F7F3EA" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+  <g opacity="0.9">
+    <rect x="180" y="365" width="440" height="106" rx="10" fill="#202131" stroke="#D6B48A" stroke-opacity="0.25"/>
+    <rect x="208" y="346" width="384" height="72" rx="8" fill="#323348" stroke="#CBC7D6" stroke-opacity="0.2"/>
+    <rect x="208" y="424" width="384" height="10" rx="3" fill="#EAE5F2" fill-opacity="0.75"/>
+  </g>
+
+  <!-- Open Accounting Ledger Book (lower-center focal point) -->
+  <g transform="translate(86 540) rotate(-6)">
+    <!-- Cover shadow -->
+    <rect x="14" y="24" width="600" height="310" rx="14" fill="#09090E" fill-opacity="0.65"/>
+    <!-- Linen cover -->
+    <rect x="0" y="10" width="600" height="310" rx="12" fill="#B59F96" stroke="#D6B48A" stroke-opacity="0.4" stroke-width="2"/>
+    <!-- Left & Right cream ledger pages -->
+    <path d="M16 22 H292 C298 22 300 26 300 32 V304 C300 300 296 296 290 296 H16 Z" fill="url(#pageL)"/>
+    <path d="M300 32 C300 26 302 22 308 22 H584 V296 H310 C304 296 300 300 300 304 Z" fill="url(#pageR)"/>
+    <!-- Spine crease -->
+    <line x1="300" y1="22" x2="300" y2="306" stroke="#9B8D82" stroke-width="2" stroke-opacity="0.55"/>
+
+    <!-- Ruled accounting columns (Left page) -->
+    <g stroke="#7C8CC5" stroke-opacity="0.32" stroke-width="1.2">
+      <line x1="36" y1="62" x2="280" y2="62" stroke="#4B5C96" stroke-opacity="0.6" stroke-width="1.8"/>
+      <line x1="36" y1="92" x2="280" y2="92"/>
+      <line x1="36" y1="122" x2="280" y2="122"/>
+      <line x1="36" y1="152" x2="280" y2="152"/>
+      <line x1="36" y1="182" x2="280" y2="182"/>
+      <line x1="36" y1="212" x2="280" y2="212"/>
+      <line x1="36" y1="242" x2="280" y2="242"/>
+      <line x1="196" y1="42" x2="196" y2="274"/>
+      <line x1="238" y1="42" x2="238" y2="274"/>
+    </g>
+    <!-- Ruled accounting columns (Right page) -->
+    <g stroke="#7C8CC5" stroke-opacity="0.32" stroke-width="1.2">
+      <line x1="320" y1="62" x2="564" y2="62" stroke="#4B5C96" stroke-opacity="0.6" stroke-width="1.8"/>
+      <line x1="320" y1="92" x2="564" y2="92"/>
+      <line x1="320" y1="122" x2="564" y2="122"/>
+      <line x1="320" y1="152" x2="564" y2="152"/>
+      <line x1="320" y1="182" x2="564" y2="182"/>
+      <line x1="320" y1="212" x2="564" y2="212"/>
+      <line x1="320" y1="242" x2="564" y2="242"/>
+      <line x1="480" y1="42" x2="480" y2="274"/>
+      <line x1="522" y1="42" x2="522" y2="274"/>
+      <!-- Double accounting total rule -->
+      <line x1="482" y1="258" x2="562" y2="258" stroke="#16161D" stroke-opacity="0.7" stroke-width="1.5"/>
+      <line x1="482" y1="264" x2="562" y2="264" stroke="#16161D" stroke-opacity="0.7" stroke-width="1.5"/>
+    </g>
+    <!-- Minimalist ledger entry bars -->
+    <g fill="#48445C" fill-opacity="0.45">
+      <rect x="44" y="75" width="96" height="5" rx="2.5"/>
+      <rect x="44" y="105" width="118" height="5" rx="2.5"/>
+      <rect x="44" y="135" width="84" height="5" rx="2.5"/>
+      <rect x="44" y="165" width="108" height="5" rx="2.5"/>
+      <rect x="328" y="75" width="110" height="5" rx="2.5"/>
+      <rect x="328" y="105" width="92" height="5" rx="2.5"/>
+      <rect x="328" y="135" width="124" height="5" rx="2.5"/>
+      <rect x="328" y="165" width="76" height="5" rx="2.5"/>
+    </g>
+    <g fill="#B58D58" fill-opacity="0.7">
+      <rect x="204" y="75" width="26" height="5" rx="2.5"/>
+      <rect x="246" y="105" width="26" height="5" rx="2.5"/>
+      <rect x="488" y="75" width="26" height="5" rx="2.5"/>
+      <rect x="530" y="135" width="26" height="5" rx="2.5"/>
+    </g>
+  </g>
+
+  <!-- Signature Round Champagne-Gold Eyeglasses + Pearl Chain -->
+  <g transform="translate(215 955) rotate(-10)">
+    <!-- Pearl chain curve -->
+    <path d="M-95 25 C-65 70 -20 65 5 22" stroke="url(#brass)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+    <circle cx="-95" cy="25" r="5" fill="#F4E7CF"/>
+    <circle cx="-78" cy="48" r="4" fill="#F4E7CF"/>
+    <circle cx="-54" cy="60" r="4.5" fill="#F4E7CF"/>
+    <circle cx="-26" cy="54" r="4" fill="#F4E7CF"/>
+    <!-- Lenses -->
+    <circle cx="52" cy="18" r="46" fill="#232436" fill-opacity="0.42" stroke="url(#brass)" stroke-width="4.5"/>
+    <circle cx="164" cy="18" r="46" fill="#232436" fill-opacity="0.42" stroke="url(#brass)" stroke-width="4.5"/>
+    <!-- Bridge -->
+    <path d="M98 16 Q108 6 118 16" stroke="url(#brass)" stroke-width="4" stroke-linecap="round"/>
+    <!-- Lens highlights -->
+    <path d="M26 -6 A34 34 0 0 1 56 -16" stroke="#CBD2EE" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <path d="M138 -6 A34 34 0 0 1 168 -16" stroke="#CBD2EE" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <!-- Side hinge jewels -->
+    <circle cx="4" cy="18" r="4.5" fill="#F7EBD5"/>
+    <circle cx="212" cy="18" r="4.5" fill="#F7EBD5"/>
+  </g>
+
+  <!-- Periwinkle & Brass Fountain Pen -->
+  <g transform="translate(555 895) rotate(32)">
+    <rect x="-11" y="-75" width="22" height="160" rx="11" fill="url(#penBody)" stroke="#CBC7D6" stroke-opacity="0.3"/>
+    <rect x="-11" y="-75" width="22" height="16" rx="4" fill="url(#brass)"/>
+    <rect x="-11" y="65" width="22" height="12" fill="url(#brass)"/>
+    <path d="M-8 -75 L0 -108 L8 -75 Z" fill="url(#brass)"/>
+    <line x1="0" y1="-108" x2="0" y2="-84" stroke="#16161D" stroke-width="1.6"/>
+  </g>
+
+  <!-- Lavender 4-petal Hairpin / Wax Seal Emblem (bottom right ceramic dish) -->
+  <g transform="translate(658 845)">
+    <circle cx="0" cy="0" r="68" fill="#232330" stroke="#CBC7D6" stroke-opacity="0.22" stroke-width="2"/>
+    <circle cx="0" cy="0" r="54" fill="#1B1B26"/>
+    <g transform="rotate(18)">
+      <path d="M0 -30 C11 -16 11 -4 0 0 C-11 -4 -11 -16 0 -30Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="2.2"/>
+      <path d="M30 0 C16 11 4 11 0 0 C4 -11 16 -11 30 0Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="2.2"/>
+      <path d="M0 30 C-11 16 -11 4 0 0 C11 4 11 16 0 30Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="2.2"/>
+      <path d="M-30 0 C-16 -11 -4 -11 0 0 C-4 11 -16 11 -30 0Z" fill="#B7B4CC" stroke="#EFE4C8" stroke-width="2.2"/>
+      <circle cx="0" cy="0" r="5" fill="#F2E4C8"/>
+    </g>
+  </g>
+</svg>

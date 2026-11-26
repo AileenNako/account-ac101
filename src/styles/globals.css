@@ -3,62 +3,68 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8f9fb;
-  --foreground: #0f172a;
+  --background: #f8f7fb;
+  --foreground: #1b1a24;
   --card: #ffffff;
   --card-elevated: #ffffff;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --border: #e5e8ef;
-  --border-strong: #cbd5e1;
-  --primary: #162f54;
-  --primary-hover: #0f2341;
+  --muted: #f2f0f7;
+  --muted-foreground: #666177;
+  --border: #e6e2ef;
+  --border-strong: #cfc9dc;
+  --primary: #4b5c96;
+  --primary-hover: #3c4b7e;
   --primary-foreground: #ffffff;
-  --primary-soft: #eaf0f8;
-  --gold: #b58a44;
-  --gold-soft: #fbf5e8;
-  --success: #059669;
-  --success-soft: #ecfdf5;
-  --danger: #dc2626;
-  --danger-soft: #fef2f2;
-  --warning: #d97706;
-  --warning-soft: #fffbeb;
-  --sidebar: #0b1628;
-  --sidebar-foreground: #cbd5e1;
-  --sidebar-muted: #7c8da6;
-  --sidebar-active: #162947;
-  --table-head: #f8fafc;
-  --table-stripe: #fafbfd;
+  --primary-soft: #eef0fa;
+  --gold: #b58d58;
+  --gold-soft: #faf3e8;
+  --gold-foreground: #16161d;
+  --taupe: #b59f96;
+  --blush-soft: #fcf2ef;
+  --success: #1e8253;
+  --success-soft: #edf9f2;
+  --danger: #c94646;
+  --danger-soft: #fdf0f0;
+  --warning: #b97524;
+  --warning-soft: #fef7eb;
+  --sidebar: #16161d;
+  --sidebar-foreground: #dbd8e6;
+  --sidebar-muted: #8f8ba1;
+  --sidebar-active: #252638;
+  --table-head: #f6f4fa;
+  --table-stripe: #fbfafd;
   color-scheme: light;
 }
 
 .dark {
-  --background: #090e18;
-  --foreground: #f1f5f9;
-  --card: #101827;
-  --card-elevated: #152033;
-  --muted: #172235;
-  --muted-foreground: #94a3b8;
-  --border: #1f2d45;
-  --border-strong: #2e405e;
-  --primary: #6ea8ee;
-  --primary-hover: #86b8f4;
-  --primary-foreground: #08101d;
-  --primary-soft: #162640;
-  --gold: #d4af6a;
-  --gold-soft: #272013;
-  --success: #34d399;
-  --success-soft: #0d2922;
-  --danger: #f87171;
-  --danger-soft: #2c1418;
-  --warning: #fbbf24;
-  --warning-soft: #292011;
-  --sidebar: #060a12;
-  --sidebar-foreground: #cbd5e1;
-  --sidebar-muted: #64748b;
-  --sidebar-active: #132138;
-  --table-head: #131e31;
-  --table-stripe: #0d1523;
+  --background: #101016;
+  --foreground: #f1eff8;
+  --card: #171721;
+  --card-elevated: #1e1e2c;
+  --muted: #20202e;
+  --muted-foreground: #a09cb2;
+  --border: #2a2a3c;
+  --border-strong: #3c3c54;
+  --primary: #8c9cd6;
+  --primary-hover: #a2b0e4;
+  --primary-foreground: #12121a;
+  --primary-soft: #22253a;
+  --gold: #d6b48a;
+  --gold-soft: #2a2319;
+  --gold-foreground: #16161d;
+  --taupe: #b59f96;
+  --blush-soft: #2a2022;
+  --success: #46c88e;
+  --success-soft: #122921;
+  --danger: #f07b7b;
+  --danger-soft: #2d181b;
+  --warning: #eab668;
+  --warning-soft: #2a2216;
+  --sidebar: #13131a;
+  --sidebar-foreground: #dbd8e6;
+  --sidebar-muted: #7c788e;
+  --sidebar-active: #24263a;
+  --table-head: #1c1c29;
+  --table-stripe: #14141e;
   color-scheme: dark;
 }
 
@@ -80,6 +86,9 @@
   --color-primary-soft: var(--primary-soft);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-taupe: var(--taupe);
+  --color-blush-soft: var(--blush-soft);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
@@ -109,7 +118,7 @@
     font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {
@@ -220,9 +229,78 @@
 
   .hero-grid {
     background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      linear-gradient(to right, rgba(203, 199, 214, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(203, 199, 214, 0.05) 1px, transparent 1px);
     background-size: 32px 32px;
+  }
+
+  /* แสง Bowl-Glow อ่อน ๆ ด้านบนของแอป ให้ต่อเนื่องจากหน้าแรก */
+  .app-atmo {
+    background:
+      radial-gradient(ellipse 72% 46% at 52% -8%, rgba(165, 187, 242, 0.34) 0%, rgba(228, 222, 245, 0.24) 48%, rgba(255, 255, 255, 0) 78%),
+      var(--background);
+  }
+  .dark .app-atmo {
+    background:
+      radial-gradient(ellipse 70% 42% at 52% -10%, rgba(124, 140, 197, 0.16) 0%, rgba(75, 92, 150, 0.07) 48%, rgba(16, 16, 22, 0) 76%),
+      var(--background);
+  }
+
+  /* ปุ่มแคปซูลเอกลักษณ์หน้าแรก: จุดทองแชมเปญขยายเป็นวงกลมลูกศรเมื่อ hover */
+  .aileen-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 50px 0 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: transform 0.25s cubic-bezier(0.22, 0.7, 0.2, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .aileen-pill:active {
+    transform: scale(0.985);
+  }
+  .aileen-pill-dot {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    margin-top: -5.5px;
+    border-radius: 999px;
+    background: #d6b48a;
+    box-shadow: 0 0 11px rgba(214, 180, 138, 0.85);
+    display: grid;
+    place-items: center;
+    transition:
+      width 0.45s cubic-bezier(0.22, 0.7, 0.2, 1),
+      height 0.45s cubic-bezier(0.22, 0.7, 0.2, 1),
+      margin-top 0.45s cubic-bezier(0.22, 0.7, 0.2, 1),
+      right 0.45s cubic-bezier(0.22, 0.7, 0.2, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .aileen-pill-dot svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition:
+      opacity 0.3s cubic-bezier(0.22, 0.7, 0.2, 1) 0.05s,
+      transform 0.3s cubic-bezier(0.22, 0.7, 0.2, 1) 0.05s;
+  }
+  .aileen-pill:hover .aileen-pill-dot {
+    width: 34px;
+    height: 34px;
+    margin-top: -17px;
+    right: 6px;
+    box-shadow: none;
+  }
+  .aileen-pill:hover .aileen-pill-dot svg {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -271,6 +349,7 @@
   }
   * { transform: none !important; }
   .no-print { display: none !important; }
+  .app-atmo { background: #fff !important; }
   .print-only { display: block !important; }
   .print-block { display: block !important; }
   .print-root { padding-left: 0 !important; padding-bottom: 0 !important; }

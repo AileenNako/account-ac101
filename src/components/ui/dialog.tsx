@@ -8,7 +8,7 @@ export const DialogTrigger = DialogPrimitive.Trigger
 export const DialogClose = DialogPrimitive.Close
 
 function Overlay() {
-  return <DialogPrimitive.Overlay className="anim-overlay fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-[2px]" />
+  return <DialogPrimitive.Overlay className="anim-overlay fixed inset-0 z-50 bg-[#101016]/50 backdrop-blur-[2px]" />
 }
 
 export function DialogContent({
