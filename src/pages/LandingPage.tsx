@@ -71,9 +71,14 @@ function sampleScroll(q: number) {
   return { ...last }
 }
 
+type IntlSegmenterCtor = new (
+  loc: string,
+  opts: { granularity: 'grapheme' | 'word' },
+) => { segment: (s: string) => Iterable<{ segment: string }> }
+
 /** Segment text into Thai-safe grapheme clusters so combining vowels/tones never detach */
 function splitGraphemes(text: string): string[] {
-  const Seg = (Intl as unknown as { Segmenter?: new (loc: string, opts: { granularity: string }) => { segment: (s: string) => Iterable<{ segment: string }> } }).Segmenter
+  const Seg = (Intl as unknown as { Segmenter?: IntlSegmenterCtor }).Segmenter
   if (Seg) {
     const seg = new Seg('th', { granularity: 'grapheme' })
     return Array.from(seg.segment(text), (s) => s.segment)
@@ -81,28 +86,53 @@ function splitGraphemes(text: string): string[] {
   return Array.from(text)
 }
 
+/** Segment text into Thai-safe words so long space-less Thai clauses wrap cleanly on iPhone */
+function splitWords(text: string): string[] {
+  const Seg = (Intl as unknown as { Segmenter?: IntlSegmenterCtor }).Segmenter
+  if (Seg) {
+    const seg = new Seg('th', { granularity: 'word' })
+    return Array.from(seg.segment(text), (s) => s.segment)
+  }
+  return text.split(/(\s+)/).filter(Boolean)
+}
+
 function splitToChars(el: HTMLElement): CharNode[] {
   const out: CharNode[] = []
+  const hasWordSeg = Boolean((Intl as unknown as { Segmenter?: IntlSegmenterCtor }).Segmenter)
   const walk = (node: ChildNode, hl: boolean): Node[] => {
     if (node.nodeType === Node.TEXT_NODE) {
       const text = node.textContent ?? ''
-      const tokens = text.split(/(\s+)/)
+      const tokens = splitWords(text)
       const nodes: Node[] = []
+      let prevWasWord = false
       for (const tok of tokens) {
         if (!tok) continue
         if (/^\s+$/.test(tok)) {
           nodes.push(document.createTextNode(tok))
+          prevWasWord = false
         } else {
-          const w = document.createElement('span')
-          w.className = 'lp-word'
-          for (const g of splitGraphemes(tok)) {
-            const s = document.createElement('span')
-            s.className = 'lp-ch'
-            s.textContent = g
-            w.appendChild(s)
-            out.push({ el: s, hl })
+          if (prevWasWord) nodes.push(document.createElement('wbr'))
+          if (hasWordSeg) {
+            const w = document.createElement('span')
+            w.className = 'lp-word'
+            for (const g of splitGraphemes(tok)) {
+              const s = document.createElement('span')
+              s.className = 'lp-ch'
+              s.textContent = g
+              w.appendChild(s)
+              out.push({ el: s, hl })
+            }
+            nodes.push(w)
+          } else {
+            for (const g of splitGraphemes(tok)) {
+              const s = document.createElement('span')
+              s.className = 'lp-ch'
+              s.textContent = g
+              nodes.push(s)
+              out.push({ el: s, hl })
+            }
           }
-          nodes.push(w)
+          prevWasWord = true
         }
       }
       return nodes
@@ -357,6 +387,7 @@ export function LandingPage() {
     }
 
     const onScroll = () => {
+      const isMobile = window.innerWidth <= 820
       const vh = window.innerHeight || 1
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh)
       const scrollPct = clamp(window.scrollY / maxScroll)
@@ -373,27 +404,29 @@ export function LandingPage() {
       // Scroll cue hide once user begins scrolling
       scrollCueRef.current?.classList.toggle('hide', q > 0.05)
 
-      // Smooth cinematic hero parallax exit
+      // Smooth cinematic hero parallax exit (gentler on mobile flex layout so hero stays readable)
       if (heroLayerRef.current) {
-        const exit = clamp(q / 0.62)
+        const exit = isMobile ? clamp((q - 0.12) / 0.72) : clamp(q / 0.62)
         const easeExit = smoothstep(exit)
-        heroLayerRef.current.style.transform = `translate3d(0, ${(-easeExit * 28).toFixed(1)}px, 0) scale(${(1 - easeExit * 0.025).toFixed(4)})`
+        heroLayerRef.current.style.transform = `translate3d(0, ${(-easeExit * (isMobile ? 16 : 28)).toFixed(1)}px, 0) scale(${(1 - easeExit * (isMobile ? 0.012 : 0.025)).toFixed(4)})`
         heroLayerRef.current.style.opacity = `${(1 - easeExit * 0.92).toFixed(3)}`
-        heroLayerRef.current.style.filter = easeExit > 0.04 ? `blur(${(easeExit * 4.5).toFixed(2)}px)` : 'none'
+        heroLayerRef.current.style.filter = !isMobile && easeExit > 0.04 ? `blur(${(easeExit * 4.5).toFixed(2)}px)` : 'none'
       }
 
       // Statement rise, subtle scale settle, & letter reveal
-      const s = clamp((q - 0.69) / 0.74)
-      const dy = 0.205 * (1 - s) * (1 - s) * vh
-      const stScale = 0.96 + 0.04 * smoothstep(s)
+      const stmtStart = isMobile ? 0.48 : 0.56
+      const stmtSpan = isMobile ? 1.55 : 2.03
+      const s = clamp((q - (isMobile ? 0.52 : 0.69)) / (isMobile ? 0.65 : 0.74))
+      const dy = (isMobile ? 0.09 : 0.205) * (1 - s) * (1 - s) * vh
+      const stScale = isMobile ? 1 : 0.96 + 0.04 * smoothstep(s)
       stmt.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${stScale.toFixed(4)})`
 
-      const p = clamp((q - 0.56) / 2.03)
+      const p = clamp((q - stmtStart) / stmtSpan)
       paint(cStmt, p, 0.16, INK_FINAL, REVEAL_ACCENT, GHOST_WHITE, INK_HL)
-      stmtChipsRef.current?.classList.toggle('on', p > 0.72)
+      stmtChipsRef.current?.classList.toggle('on', p > 0.68)
 
       // Morphing nav CTA
-      navRef.current?.classList.toggle('on', p > 0.4)
+      navRef.current?.classList.toggle('on', p > 0.35)
 
       // Dark split guide line draw, headline, row fade-up, and right art zoom-out + subtle parallax
       if (splitRef.current) {
@@ -595,7 +628,7 @@ export function LandingPage() {
       <main className="lp-main">
         {/* Scene 1: Hero */}
         <section className="lp-hero" id="lp-hero">
-          <div className="lp-hero-layer" ref={heroLayerRef} style={{ position: 'absolute', inset: 0 }}>
+          <div className="lp-hero-layer" ref={heroLayerRef}>
             <h1 className="lp-h1" id="lp-h1" ref={h1Ref}>
               พบกับ <span className="hl">ไอลีน</span> ระบบบัญชี
               <br />

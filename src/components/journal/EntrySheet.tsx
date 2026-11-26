@@ -303,7 +303,7 @@ export function EntrySheet({
                   </div>
                 </div>
                 {isControl && (
-                  <div className="ml-4 grid grid-cols-[auto_minmax(0,220px)] items-center gap-2">
+                  <div className="grid grid-cols-1 items-center gap-1.5 sm:ml-4 sm:grid-cols-[auto_minmax(0,220px)] sm:gap-2">
                     <span className="text-[12px] text-muted-foreground">↳ {r.account === ACC.AR ? 'ลูกหนี้' : 'เจ้าหนี้'}</span>
                     <Combobox
                       options={partyOptions(r.account === ACC.AR ? 'debtor' : 'creditor')}
@@ -356,8 +356,8 @@ export function EntrySheet({
 
         <DialogBody className="flex flex-col gap-5">
           <Field label="วันที่" hint={`งวดบัญชี ${dateShort(company.periodStart)} ถึง ${dateShort(company.periodEnd)}`}>
-            <div className="flex flex-wrap items-center gap-3">
-              <Input type="date" value={form.date} min={company.periodStart} max={company.periodEnd} onChange={(e) => set({ date: e.target.value })} className="w-48" />
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <Input type="date" value={form.date} min={company.periodStart} max={company.periodEnd} onChange={(e) => set({ date: e.target.value })} className="w-full min-w-0 sm:w-48" />
               {form.date && (
                 <span className="rounded-md bg-muted px-2.5 py-1 text-[12.5px] font-medium text-foreground">
                   พ.ศ. {dateShort(form.date)}
@@ -378,21 +378,23 @@ export function EntrySheet({
             {previewLines.length === 0 ? (
               <p className="px-4 py-4 text-[13px] text-muted-foreground">กรอกจำนวนเงินเพื่อดูการบันทึกเดบิต/เครดิต</p>
             ) : (
-              <table className="w-full text-[13.5px]">
-                <tbody>
-                  {[...previewLines].sort((a, b) => (b.dr ? 1 : 0) - (a.dr ? 1 : 0)).map((l, i) => (
-                    <tr key={i} className="border-b border-border last:border-0">
-                      <td className={cn('px-4 py-2', l.cr ? 'pl-10' : '')}>
-                        <span className="mr-2 font-mono text-[12px] text-muted-foreground">{l.account}</span>
-                        {accountName(accounts, l.account)}
-                        {l.partyId && <span className="text-muted-foreground"> – {parties.find((p) => p.id === l.partyId)?.name}</span>}
-                      </td>
-                      <td className="num w-32 px-4 py-2">{moneyBlank(Number.isNaN(l.dr) ? 0 : l.dr)}</td>
-                      <td className="num w-32 px-4 py-2">{moneyBlank(Number.isNaN(l.cr) ? 0 : l.cr)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full text-[13px] sm:text-[13.5px]">
+                  <tbody>
+                    {[...previewLines].sort((a, b) => (b.dr ? 1 : 0) - (a.dr ? 1 : 0)).map((l, i) => (
+                      <tr key={i} className="border-b border-border last:border-0">
+                        <td className={cn('px-3 py-2 sm:px-4', l.cr ? 'pl-6 sm:pl-10' : '')}>
+                          <span className="mr-1.5 font-mono text-[11.5px] text-muted-foreground sm:mr-2 sm:text-[12px]">{l.account}</span>
+                          {accountName(accounts, l.account)}
+                          {l.partyId && <span className="text-muted-foreground"> – {parties.find((p) => p.id === l.partyId)?.name}</span>}
+                        </td>
+                        <td className="num w-20 px-2.5 py-2 sm:w-32 sm:px-4">{moneyBlank(Number.isNaN(l.dr) ? 0 : l.dr)}</td>
+                        <td className="num w-20 px-2.5 py-2 sm:w-32 sm:px-4">{moneyBlank(Number.isNaN(l.cr) ? 0 : l.cr)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
 

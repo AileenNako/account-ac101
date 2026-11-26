@@ -186,7 +186,7 @@ export function DashboardPage() {
               <br className="hidden sm:block" /> และออกงบทดลอง<span className="text-[#d6b48a]">อัตโนมัติ</span>
             </h2>
 
-            <div className="mt-4 inline-flex items-center gap-2.5 rounded-full border border-[#d6b48a]/35 bg-[#d6b48a]/10 px-4 py-2 text-[13.5px] font-medium text-[#f2dec1]">
+            <div className="mt-4 inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-[#d6b48a]/35 bg-[#d6b48a]/10 px-3.5 py-2 text-[13px] font-medium text-[#f2dec1] sm:rounded-full sm:px-4 sm:text-[13.5px]">
               <Database className="size-3.5 shrink-0 text-[#d6b48a]" />
               <span>กดปุ่มโหลดตัวอย่างเพื่อดูรายการค้า</span>
             </div>
@@ -211,8 +211,8 @@ export function DashboardPage() {
           </div>
 
           {/* Right ruled telemetry column */}
-          <div className="flex flex-col justify-between border-t border-[#d6b48a]/16 bg-[#111118]/60 p-6 sm:p-8 lg:border-t-0">
-            <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#d6b48a]/14 text-[12.5px]">
+          <div className="flex flex-col justify-between border-t border-[#d6b48a]/16 bg-[#111118]/60 p-5 sm:p-8 lg:border-t-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d6b48a]/14 pb-4 text-[12.5px]">
               <span className="font-medium text-[#d6b48a]">สรุปฐานะการเงินและสมุด 5 เล่ม</span>
               <span className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium', tb.balanced ? 'bg-[#46c88e]/16 text-[#7be0b1]' : 'bg-[#f07b7b]/20 text-[#f5a0a0]')}>
                 <CheckCircle2 className="size-3" /> {entries.length ? (tb.balanced ? 'งบทดลองสมดุล' : 'ไม่สมดุล') : 'รอข้อมูล'}
@@ -360,7 +360,7 @@ export function DashboardPage() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="min-w-0">
               <CardHeader>
                 <div>
                   <CardTitle>สัดส่วนรายการตามสมุด 5 เล่ม</CardTitle>
@@ -436,7 +436,7 @@ export function DashboardPage() {
               </div>
             </Card>
 
-            <Card className="h-fit">
+            <Card className="h-fit min-w-0">
               <CardHeader>
                 <div>
                   <CardTitle className="flex items-center gap-2"><ShieldCheck className="size-4 text-primary" /> สถานะการตรวจสอบบัญชี</CardTitle>

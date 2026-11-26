@@ -65,7 +65,7 @@ export function Combobox({
           <Command>
             <div className="flex items-center gap-2 border-b border-border px-3">
               <Search className="size-3.5 text-muted-foreground" />
-              <Command.Input placeholder="พิมพ์เพื่อค้นหา..." className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/70" />
+              <Command.Input placeholder="พิมพ์เพื่อค้นหา..." className="h-10 w-full bg-transparent text-[16px] outline-none placeholder:text-muted-foreground/70 sm:text-sm" />
             </div>
             <Command.List className="max-h-64 overflow-y-auto p-1">
               <Command.Empty className="px-3 py-6 text-center text-[13px] text-muted-foreground">{emptyText}</Command.Empty>

@@ -10,7 +10,7 @@ import { ACCOUNT_TYPE_LABEL, SYSTEM_ACCOUNTS, type Account, type Party, type Par
 import { useBooks } from '@/store/useBooks'
 
 const selectCls =
-  'h-9 w-full rounded-lg border border-border-strong bg-card px-3 text-sm shadow-xs outline-none focus:border-primary focus:ring-3 focus:ring-primary/15'
+  'h-10 w-full rounded-lg border border-border-strong bg-card px-3 text-[16px] shadow-xs outline-none focus:border-primary focus:ring-3 focus:ring-primary/15 sm:h-9 sm:text-sm'
 
 function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
   const id = useFieldId(props.id)
@@ -169,7 +169,7 @@ export function ChartPage() {
       />
 
       <Tabs value={tab} onValueChange={setTab}>
-        <TabsList className="mb-5">
+        <TabsList className="no-scrollbar mb-5 max-w-full overflow-x-auto">
           <TabsTrigger value="accounts">ผังบัญชี <Badge>{accounts.length}</Badge></TabsTrigger>
           <TabsTrigger value="debtor">ลูกหนี้ <Badge>{parties.filter((p) => p.kind === 'debtor').length}</Badge></TabsTrigger>
           <TabsTrigger value="creditor">เจ้าหนี้ <Badge>{parties.filter((p) => p.kind === 'creditor').length}</Badge></TabsTrigger>

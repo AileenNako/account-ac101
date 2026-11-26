@@ -276,7 +276,7 @@ export function GuidePage() {
 
       {/* Validation & Warnings + Shortcuts & Features */}
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card className="bg-card/94 backdrop-blur-xs">
+        <Card className="min-w-0 bg-card/94 backdrop-blur-xs">
           <CardHeader>
             <div>
               <CardTitle className="flex items-center gap-2"><ShieldCheck className="size-4 text-primary" /> รหัสตรวจสอบและแจ้งเตือนอัตโนมัติ (V / W)</CardTitle>
@@ -296,7 +296,7 @@ export function GuidePage() {
           </CardContent>
         </Card>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <Card className="bg-card/94 backdrop-blur-xs">
             <CardHeader>
               <div>

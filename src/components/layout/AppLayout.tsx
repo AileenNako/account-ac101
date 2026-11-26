@@ -307,14 +307,14 @@ function CommandMenu({ open, onOpenChange }: { open: boolean; onOpenChange: (o: 
   const heading = '[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11.5px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-muted-foreground'
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent hideClose className="top-[10vh] max-h-[78vh] max-w-xl translate-y-0" aria-describedby={undefined}>
-        <DialogTitle className="sr-only">ค้นหาคำสั่ง</DialogTitle>
-        <Command className="flex min-h-0 flex-1 flex-col">
-          <div className="flex shrink-0 items-center gap-3 border-b border-border px-4">
-            <Search className="size-4 text-muted-foreground" />
-            <Command.Input autoFocus placeholder="ค้นหาหน้า หรือคำสั่ง..." className="h-13 w-full bg-transparent py-4 text-[15px] outline-none placeholder:text-muted-foreground/70" />
-            <Kbd>Esc</Kbd>
-          </div>
+        <DialogContent hideClose className="top-[10dvh] max-h-[78dvh] max-w-xl translate-y-0" aria-describedby={undefined}>
+          <DialogTitle className="sr-only">ค้นหาคำสั่ง</DialogTitle>
+          <Command className="flex min-h-0 flex-1 flex-col">
+            <div className="flex shrink-0 items-center gap-3 border-b border-border px-4">
+              <Search className="size-4 text-muted-foreground" />
+              <Command.Input autoFocus placeholder="ค้นหาหน้า หรือคำสั่ง..." className="h-13 w-full bg-transparent py-4 text-[16px] outline-none placeholder:text-muted-foreground/70 sm:text-[15px]" />
+              <Kbd className="hidden sm:inline-flex">Esc</Kbd>
+            </div>
           <Command.List className={cn('min-h-0 flex-1 overflow-y-auto p-2', heading)}>
             <Command.Empty className="py-10 text-center text-[13px] text-muted-foreground">ไม่พบคำสั่ง</Command.Empty>
             <Command.Group heading="บันทึกรายการใหม่">
@@ -461,7 +461,8 @@ export function AppLayout() {
           <>
             <motion.div className="no-print fixed inset-0 z-40 bg-[#101016]/60 backdrop-blur-[2px] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMobileNav(false)} />
             <motion.aside
-              className="no-print fixed inset-y-0 left-0 z-50 w-[272px] max-w-[85vw] shadow-2xl lg:hidden"
+              className="no-print fixed inset-y-0 left-0 z-50 h-[100dvh] w-[272px] max-w-[85vw] shadow-2xl lg:hidden"
+              style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
               initial={{ x: -290 }}
               animate={{ x: 0 }}
               exit={{ x: -290 }}
@@ -476,11 +477,14 @@ export function AppLayout() {
         )}
       </AnimatePresence>
 
-      <div className={cn('print-root pb-20 transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
+      <div className={cn('print-root pb-[calc(5rem+env(safe-area-inset-bottom))] transition-[padding] duration-200 lg:pb-0', collapsed ? 'lg:pl-[72px]' : 'lg:pl-[248px]')}>
         {/* Floating Pill Header — เชื่อมภาษาการออกแบบกับแถบเมนูแคปซูลหน้าแรก */}
-        <div className="no-print sticky top-0 z-20 mx-auto max-w-[1400px] px-3 pt-3 sm:px-8 sm:pt-4">
-          <header className="flex h-14 items-center gap-2 rounded-full border border-border/80 bg-card/92 px-3 shadow-[0_1px_0_rgba(22,22,29,0.04),0_12px_28px_-18px_rgba(22,22,29,0.28)] backdrop-blur-md sm:h-[58px] sm:gap-3 sm:px-5">
-            <div className="flex min-w-0 items-center gap-2 lg:hidden">
+        <div
+          className="no-print sticky top-0 z-20 mx-auto max-w-[1400px] px-3 pt-3 sm:px-8 sm:pt-4"
+          style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
+        >
+          <header className="flex h-14 items-center gap-1.5 rounded-full border border-border/80 bg-card/92 px-2.5 shadow-[0_1px_0_rgba(22,22,29,0.04),0_12px_28px_-18px_rgba(22,22,29,0.28)] backdrop-blur-md sm:h-[58px] sm:gap-3 sm:px-5">
+            <div className="flex min-w-0 flex-1 items-center gap-2 lg:hidden">
               <button
                 type="button"
                 onClick={() => setMobileNav(true)}
@@ -492,7 +496,7 @@ export function AppLayout() {
               <Link to="/" className="shrink-0" title="กลับหน้าแรก">
                 <BrandMark size="sm" />
               </Link>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="truncate -mt-1 pt-1.5 text-[13.5px] font-semibold leading-relaxed text-foreground">{pageName}</div>
                 <div className="truncate -mt-1 text-[10.5px] leading-relaxed text-muted-foreground">{company.name}</div>
               </div>
@@ -506,7 +510,7 @@ export function AppLayout() {
               <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[12.5px] font-medium text-primary">{pageName}</span>
             </div>
 
-            <div className="flex-1" />
+            <div className="hidden flex-1 lg:block" />
 
             <button
               onClick={() => setCmdOpen(true)}
@@ -518,7 +522,7 @@ export function AppLayout() {
               <Kbd>Ctrl K</Kbd>
             </button>
 
-            <Button size="icon" variant="ghost" className="rounded-full md:hidden" onClick={() => setCmdOpen(true)} aria-label="ค้นหาคำสั่ง">
+            <Button size="icon" variant="ghost" className="shrink-0 rounded-full md:hidden" onClick={() => setCmdOpen(true)} aria-label="ค้นหาคำสั่ง">
               <Search className="size-[18px]" />
             </Button>
 
@@ -527,7 +531,7 @@ export function AppLayout() {
             <Button
               size="icon"
               variant="outline"
-              className="size-9 rounded-full"
+              className="size-9 shrink-0 rounded-full"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               aria-label="สลับโหมดสี"
               title={theme === 'dark' ? 'สลับเป็นธีมสว่าง' : 'สลับเป็นธีมมืด'}

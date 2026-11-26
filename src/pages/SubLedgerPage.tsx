@@ -83,14 +83,14 @@ export function SubLedgerPage() {
       </div>
 
       <div className="print-block grid gap-6 xl:grid-cols-[1fr_380px] print:space-y-6">
-        <Card className="print-plain overflow-hidden">
+        <Card className="print-plain min-w-0 overflow-hidden">
           <CardHeader>
             <div>
               <CardTitle className="doc-title text-[16px]">{current?.party.name ?? '-'}</CardTitle>
               <p className="text-[12.5px] text-muted-foreground">รหัส {current?.party.id} · เงื่อนไข {current?.party.terms}</p>
             </div>
           </CardHeader>
-          <div className="p-5">
+          <div className="p-3.5 sm:p-5">
             {current && sub[current.party.id]?.length ? (
               <RunningLedger postings={sub[current.party.id]} normal={isAR ? 'dr' : 'cr'} />
             ) : (
@@ -99,7 +99,7 @@ export function SubLedgerPage() {
           </div>
         </Card>
 
-        <Card className="h-fit overflow-hidden">
+        <Card className="h-fit min-w-0 overflow-hidden">
           <CardHeader>
             <CardTitle>เทียบบัญชีย่อยกับบัญชีคุม</CardTitle>
           </CardHeader>

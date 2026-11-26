@@ -72,7 +72,7 @@ export function PostingDialog({ entry, onOpenChange }: { entry: Entry | null; on
                         <span className="font-mono text-[12px] text-muted-foreground">{s.account}</span>
                         <span className="min-w-0 flex-1 truncate font-medium">{s.accountName}</span>
                       </div>
-                      <div className="mt-1 flex items-center gap-2">
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
                         <Side side={s.side} />
                         <span className="num font-medium">{money(s.amount)}</span>
                         <span className="flex-1" />
@@ -96,7 +96,7 @@ export function PostingDialog({ entry, onOpenChange }: { entry: Entry | null; on
                           <span className="font-mono text-[12px] text-muted-foreground">{s.party!.id}</span>
                           <span className="min-w-0 flex-1 truncate font-medium">{s.party!.name}</span>
                         </div>
-                        <div className="mt-1 flex items-center gap-2">
+                        <div className="mt-1 flex flex-wrap items-center gap-2">
                           <Side side={s.side} />
                           <span className="num font-medium">{money(s.amount)}</span>
                           <span className="flex-1" />

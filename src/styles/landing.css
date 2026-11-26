@@ -30,7 +30,12 @@
 /* ---------- Fixed Bowl-Glow Atmospheric Canvas ---------- */
 .lp-atmo {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: 0;
   pointer-events: none;
   background: #ffffff;
@@ -110,6 +115,8 @@
 
 /* ---------- Hero Scroll-Parallax Depth Wrapper ---------- */
 .lp-hero-layer {
+  position: absolute;
+  inset: 0;
   will-change: transform, opacity, filter;
 }
 
@@ -837,25 +844,26 @@
   will-change: filter, color;
 }
 
-/* ---------- Responsive (<= 820px) ---------- */
+/* ---------- Responsive (<= 820px — iPhone / iOS Safari first) ---------- */
 @media (max-width: 820px) {
   .lp-links {
     display: none;
   }
 
   .lp-nav {
-    top: 12px;
-    left: 14px;
-    right: 14px;
-    height: 54px;
-    padding: 0 8px 0 12px;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    left: 12px;
+    right: 12px;
+    height: 52px;
+    padding: 0 7px 0 10px;
     overflow: hidden;
   }
 
   .lp-brand {
-    font-size: 14px;
-    gap: 8px;
+    font-size: 13.5px;
+    gap: 7px;
     min-width: 0;
+    flex: 1 1 auto;
   }
 
   .lp-brand span {
@@ -876,7 +884,7 @@
   .lp-login {
     font-size: 12.5px;
     padding: 0 8px;
-    max-width: 110px;
+    max-width: 105px;
     overflow: hidden;
     transition:
       max-width 0.35s var(--lp-ease),
@@ -892,135 +900,268 @@
   }
 
   .lp-navcta {
-    width: 38px;
-    height: 38px;
-    margin-left: -38px;
+    width: 36px;
+    height: 36px;
+    margin-left: -36px;
   }
 
   .lp-nav.on .lp-navcta {
-    width: 138px;
-    margin-left: 8px;
+    width: 130px;
+    margin-left: 6px;
   }
 
   .lp-navcta .lp-btn {
-    width: 138px;
-    height: 38px;
-    font-size: 12.5px;
-    padding: 0 36px 0 14px;
+    width: 130px;
+    height: 36px;
+    font-size: 12px;
+    padding: 0 32px 0 13px;
   }
 
   .lp-navcta .lp-btn .lp-dot {
-    right: 13px;
+    right: 12px;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+  }
+
+  /* Hero switches to clean vertical flex flow on mobile so iPhone SE/15/Safari toolbar NEVER collide */
+  .lp-hero {
+    height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top, 0px) + 84px) 18px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .lp-hero-layer {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .lp-h1 {
-    top: 15.5vh;
-    right: var(--lp-gut);
-    font-size: clamp(27px, 7.3vw, 40px);
+    position: static;
+    font-size: clamp(26px, 7.6vw, 38px);
+    line-height: 1.24;
     white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .lp-trust {
-    top: 39.5vh;
-    max-width: calc(100vw - 2 * var(--lp-gut));
-    font-size: 14px;
-  }
-
-  .lp-logos {
-    left: 0;
-    width: 100%;
-    top: 49vh;
-    bottom: 20vh;
-  }
-
-  .lp-logo-cell {
-    font-size: 11px;
-    gap: 4px;
-    padding: 8px 4px;
-  }
-
-  .lp-logo-sub {
-    display: none;
+    position: static;
+    max-width: 100%;
+    font-size: 13.5px;
+    line-height: 1.55;
   }
 
   .lp-hero-cta {
-    bottom: 4.5vh;
-    right: var(--lp-gut);
+    position: static;
+    width: 100%;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .lp-cta-row {
+    width: 100%;
+    gap: 10px;
   }
 
   .lp-btn.lg {
-    height: 54px;
-    font-size: 15.5px;
-    padding: 0 56px 0 22px;
+    height: 50px;
+    font-size: 15px;
+    padding: 0 50px 0 20px;
+  }
+
+  .lp-btn.lg .lp-dot {
+    right: 18px;
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
   }
 
   .lp-btn.lg:hover .lp-dot {
-    width: 42px;
-    height: 42px;
-    margin-top: -21px;
+    width: 38px;
+    height: 38px;
+    margin-top: -19px;
     right: 6px;
   }
 
   .lp-sample-link {
-    height: 38px;
-    font-size: 12.5px;
-    padding: 0 14px;
+    height: 44px;
+    font-size: 13px;
+    padding: 0 15px;
   }
 
   .lp-sample-hint {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.45;
+    padding-left: 2px;
+  }
+
+  /* 2x4 Architectural Module Grid on Mobile: roomy, crisp, tappable */
+  .lp-logos {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+    border: 1px solid rgba(22, 22, 29, 0.08);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+  }
+
+  .lp-logo-cell {
+    font-size: 12px;
+    gap: 4px;
+    padding: 13px 10px;
+    min-height: 76px;
+  }
+
+  .lp-logo-cell::before {
     display: none;
   }
 
+  .lp-logo-cell:nth-child(even) {
+    border-left: 1px solid rgba(22, 22, 29, 0.07);
+  }
+
+  .lp-logo-cell:nth-child(n + 3) {
+    border-top: 1px solid rgba(22, 22, 29, 0.07);
+  }
+
+  .lp-logo-cell:nth-child(n + 5)::after {
+    display: none;
+  }
+
+  .lp-logo-sub {
+    display: block;
+    font-size: 10px;
+  }
+
+  /* Scene 2: Flex-centered sticky stage so statement NEVER overflows or collides with chips */
+  .lp-statement {
+    height: 235vh;
+    margin-top: 0;
+  }
+
+  .lp-pin {
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: calc(env(safe-area-inset-top, 0px) + 74px) 18px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    overflow: hidden;
+  }
+
   .lp-stmt {
-    top: 36vh;
-    font-size: 22px;
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 2px;
+    font-size: clamp(18px, 5vw, 22px);
+    line-height: 1.56;
     white-space: normal;
-    max-width: 17em;
-    margin: 0 auto;
-    line-height: 1.48;
+    overflow-wrap: break-word;
   }
 
   .lp-stmt br {
     display: none;
   }
 
+  .lp-stmt-chips {
+    position: static;
+    transform: translateY(12px);
+    width: 100%;
+    padding: 0;
+    gap: 7px;
+  }
+
+  .lp-stmt-chips.on {
+    transform: translateY(0);
+  }
+
+  .lp-stmt-chip {
+    font-size: 11.5px;
+    padding: 6px 11px;
+  }
+
+  /* Scene 3: Dark Split mobile stack */
   .lp-split {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 62vh;
+    grid-template-rows: auto minmax(340px, 52svh);
+    min-height: auto;
   }
 
   .lp-split-l {
-    padding-bottom: 5vh;
+    padding-left: 0;
+    padding-bottom: 32px;
+  }
+
+  .lp-split-l::before {
+    left: 16px;
   }
 
   .lp-h2 {
-    padding: 14vh 6vw 0 6vw;
-    font-size: clamp(26px, 7vw, 36px);
+    padding: calc(env(safe-area-inset-top, 0px) + 86px) 20px 0 32px;
+    font-size: clamp(24px, 6.8vw, 34px);
+    line-height: 1.24;
   }
 
   .lp-row {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 3vh 6vw 0 6vw;
+    gap: 12px;
+    margin-top: 28px;
+    padding: 22px 20px 0 32px;
+  }
+
+  .lp-row p {
+    font-size: 14px;
+    max-width: 100%;
   }
 
   .lp-split-actions {
-    margin-top: 4vh;
-    padding: 0 6vw;
+    margin-top: 28px;
+    padding: 0 20px 0 32px;
+    gap: 10px;
+  }
+
+  .lp-split-secondary {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 16px;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.4;
   }
 
   .lp-credit {
-    margin-top: 3.5vh;
-    padding: 3vh 6vw 0 6vw;
+    margin-top: 28px;
+    padding: 24px 20px 0 32px;
   }
 
   .lp-credit::before {
-    top: 1.2vh;
+    top: 8px;
   }
 
   .lp-credit-members {
     font-size: 12.5px;
-    gap: 6px 14px;
+    gap: 8px 14px;
+  }
+
+  .lp-credit-members span {
+    flex-wrap: wrap;
+    white-space: normal;
   }
 
   .lp-split-r::after {
@@ -1033,16 +1174,6 @@
 
   .lp-scroll-cue {
     display: none;
-  }
-
-  .lp-stmt-chips {
-    top: 65vh;
-    gap: 6px;
-  }
-
-  .lp-stmt-chip {
-    font-size: 11px;
-    padding: 5px 10px;
   }
 }
 

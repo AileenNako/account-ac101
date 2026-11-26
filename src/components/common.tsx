@@ -79,7 +79,7 @@ export function MoneyInput({
         if (value && !Number.isNaN(s)) onChange(s ? money(s) : '')
       }}
       className={cn(
-        'num flex h-9 w-full rounded-lg border border-border-strong bg-card px-3 text-sm shadow-xs transition-colors placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/15',
+        'num flex h-10 w-full rounded-lg border border-border-strong bg-card px-3 text-[16px] shadow-xs transition-colors placeholder:text-muted-foreground/50 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-primary/15 sm:h-9 sm:text-sm',
         (bad || invalid) && 'border-danger focus-visible:border-danger focus-visible:ring-danger/15',
         className,
       )}
@@ -245,7 +245,7 @@ export function useConfirm() {
               autoFocus
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              className="h-9 w-full rounded-lg border border-border-strong bg-card px-3 text-sm outline-none focus:border-primary"
+              className="h-10 w-full rounded-lg border border-border-strong bg-card px-3 text-[16px] outline-none focus:border-primary sm:h-9 sm:text-sm"
             />
           </DialogBody>
         )}
