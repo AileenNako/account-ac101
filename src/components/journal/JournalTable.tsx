@@ -91,7 +91,7 @@ export function JournalTable(props: Props) {
                     {partyName(line?.partyId)}
                     <TestBadge e={e} />
                   </td>
-                  <td className="text-muted-foreground">{e.terms}</td>
+                  <td className="whitespace-nowrap text-muted-foreground">{e.terms}</td>
                   <td className="text-center text-success">{line?.partyId ? '✓' : ''}</td>
                   <td className="num">{moneyBlank(col(e, c))}</td>
                   <td className="no-print py-1">{actions(e)}</td>
@@ -147,7 +147,7 @@ export function JournalTable(props: Props) {
       const os = e.lines.filter((l) => l.column === 'other')
       return (
         <>
-          <td className="vline min-w-36 whitespace-nowrap">{os.map((o, i) => <div key={i}>{accountName(accounts, o.account)}</div>)}</td>
+          <td className="vline print-wrap min-w-36 whitespace-nowrap">{os.map((o, i) => <div key={i}>{accountName(accounts, o.account)}</div>)}</td>
           <td className="whitespace-nowrap text-center font-mono text-[12.5px] text-muted-foreground">{os.map((o, i) => <div key={i}>{o.account}</div>)}</td>
           <td className="num">{os.map((o, i) => <div key={i}>{moneyBlank(o.dr || o.cr)}</div>)}</td>
         </>
@@ -264,18 +264,20 @@ export function JournalTable(props: Props) {
         </tr>
       </thead>
       {byMonth(entries).map(([ym, list]) => (
-        <tbody key={ym}>
-          <tr>
-            <td colSpan={6} className="bg-muted/50! text-[12.5px] font-semibold text-muted-foreground">{monthLong(`${ym}-01`)}</td>
-          </tr>
+        <Fragment key={ym}>
+          <tbody>
+            <tr>
+              <td colSpan={6} className="bg-muted/50! text-[12.5px] font-semibold text-muted-foreground">{monthLong(`${ym}-01`)}</td>
+            </tr>
+          </tbody>
           {list.map((e) => {
             const lines = [...e.lines].sort((a, b) => (b.dr ? 1 : 0) - (a.dr ? 1 : 0))
             return (
-              <Fragment key={e.id}>
+              <tbody key={e.id} className="print-avoid-break">
                 {lines.map((l, i) => (
                   <tr key={i} id={i === 0 ? `entry-${e.id}` : undefined} className={rowCls(e)}>
                     <td className="whitespace-nowrap border-b-0!">{i === 0 ? dateShort(e.date) : ''}</td>
-                    <td className={cn('border-b-0!', l.cr ? 'pl-12' : '')}>
+                    <td className={cn('border-b-0!', l.cr ? 'pl-12 print:pl-8' : '')}>
                       {accountName(accounts, l.account)}
                       {l.partyId && <span className="text-muted-foreground"> – {partyName(l.partyId)}</span>}
                       {i === 0 && <TestBadge e={e} />}
@@ -296,16 +298,18 @@ export function JournalTable(props: Props) {
                   </td>
                   <td className="no-print" />
                 </tr>
-              </Fragment>
+              </tbody>
             )
           })}
-          <tr>
-            <td colSpan={3} className="font-semibold">รวม</td>
-            <td className="num"><div className="grand py-0.5 font-semibold">{moneyBlank(list.reduce((s, e) => s + e.lines.reduce((a, l) => a + l.dr, 0), 0))}</div></td>
-            <td className="num"><div className="grand py-0.5 font-semibold">{moneyBlank(list.reduce((s, e) => s + e.lines.reduce((a, l) => a + l.cr, 0), 0))}</div></td>
-            <td className="no-print" />
-          </tr>
-        </tbody>
+          <tbody>
+            <tr>
+              <td colSpan={3} className="font-semibold">รวม</td>
+              <td className="num"><div className="grand py-0.5 font-semibold">{moneyBlank(list.reduce((s, e) => s + e.lines.reduce((a, l) => a + l.dr, 0), 0))}</div></td>
+              <td className="num"><div className="grand py-0.5 font-semibold">{moneyBlank(list.reduce((s, e) => s + e.lines.reduce((a, l) => a + l.cr, 0), 0))}</div></td>
+              <td className="no-print" />
+            </tr>
+          </tbody>
+        </Fragment>
       ))}
     </table>
   )

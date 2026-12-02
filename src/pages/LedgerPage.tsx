@@ -1,7 +1,7 @@
 import { BookOpen, Columns2, Layers, Printer, Rows3 } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { DocHeader, EmptyState, PageHeader } from '@/components/common'
+import { DocHeader, EmptyState, PageHeader, PrintDocFooter } from '@/components/common'
 import { RunningLedger, TAccount } from '@/components/ledger/LedgerViews'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/controls'
@@ -34,10 +34,10 @@ export function LedgerPage() {
     return view === 't' ? (
       <TAccount key={c} title={title} code={c} postings={gl[c] ?? []} normal={acc?.normal} />
     ) : (
-      <div key={c}>
-        <div className="mb-2 flex items-baseline justify-between px-1">
-          <div className="doc-title text-[16px] font-semibold">{title}</div>
-          <span className="font-mono text-[13px] text-muted-foreground">เลขที่ {c}</span>
+      <div key={c} className="print-avoid-break">
+        <div className="mb-2 flex items-baseline justify-between px-1 print:mb-1 print:px-0">
+          <div className="doc-title text-[16px] font-semibold print:text-[11.5pt]">{title}</div>
+          <span className="font-mono text-[13px] text-muted-foreground print:text-[9.5pt] print:text-black">เลขที่ {c}</span>
         </div>
         <RunningLedger postings={gl[c] ?? []} normal={acc?.normal} />
       </div>
@@ -65,7 +65,7 @@ export function LedgerPage() {
           </>
         }
       />
-      <DocHeader className="print-only mb-6" title="บัญชีแยกประเภททั่วไป" subtitle={`ประจำเดือน ${monthLong(company.periodStart)}`} />
+      <DocHeader className="print-only mb-3" title="บัญชีแยกประเภททั่วไป" subtitle={`ประจำเดือน ${monthLong(company.periodStart)}`} />
 
       {used.length === 0 && unknown.length === 0 ? (
         <Card>
@@ -133,9 +133,9 @@ export function LedgerPage() {
 
           <Card className="print-plain min-w-0 p-3.5 sm:p-5">
             {showAll ? (
-              <div className="flex flex-col gap-8">
+              <div className="flex flex-col gap-8 print:block">
                 {[...used.map((a) => a.code), ...unknown].map((c) => (
-                  <div id={`acc-${c}`} key={c} className="scroll-mt-24 break-inside-avoid">{render(c)}</div>
+                  <div id={`acc-${c}`} key={c} className="print-avoid-break scroll-mt-24 print:mb-3">{render(c)}</div>
                 ))}
               </div>
             ) : (
@@ -144,6 +144,7 @@ export function LedgerPage() {
           </Card>
         </div>
       )}
+      <PrintDocFooter />
     </>
   )
 }

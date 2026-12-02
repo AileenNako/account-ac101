@@ -152,9 +152,23 @@ export function DocHeader({ title, subtitle, className }: { title: string; subti
   const company = useBooks((s) => s.company)
   return (
     <div className={cn('doc-title text-center', className)}>
-      <div className="text-[19px] font-semibold text-foreground">{company.name}</div>
-      <div className="text-[17px] font-semibold text-foreground">{title}</div>
-      <div className="text-[15px] text-muted-foreground">{subtitle ?? `ณ วันที่ ${dateLong(company.periodEnd)}`}</div>
+      <div className="text-[19px] font-semibold text-foreground print:text-[15pt]">{company.name}</div>
+      <div className="text-[17px] font-semibold text-foreground print:text-[13pt]">{title}</div>
+      <div className="text-[15px] text-muted-foreground print:text-[10.5pt]">{subtitle ?? `ณ วันที่ ${dateLong(company.periodEnd)}`}</div>
+    </div>
+  )
+}
+
+/** ท้ายเอกสารสำหรับหน้าพิมพ์ A4 */
+export function PrintDocFooter({ note }: { note?: string }) {
+  const company = useBooks((s) => s.company)
+  return (
+    <div className="print-only print-avoid-break mt-4 border-t border-black/35 pt-1.5 text-[7.4pt] text-[#333]">
+      {note && <div className="mb-1 text-[8.8pt] font-semibold text-black">{note}</div>}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+        <span>{company.name} · AC101 (ข้อมูลสมมติ)</span>
+        <span>จัดทำโดยกลุ่มที่ 4 A1 · นายเตชินท์ จันทร์ชูวงษ์ (2610211100016) · นายวิวิธชัย สินสอน (2610211100003)</span>
+      </div>
     </div>
   )
 }

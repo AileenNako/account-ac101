@@ -2,7 +2,7 @@ import { Check, FileText, LayoutGrid, Plus, Printer, Search, Table2, X } from 'l
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
-import { BookDot, DocHeader, EmptyState, PageHeader, useConfirm } from '@/components/common'
+import { BookDot, DocHeader, EmptyState, PageHeader, PrintDocFooter, useConfirm } from '@/components/common'
 import { EntrySheet } from '@/components/journal/EntrySheet'
 import { JournalCards, JournalTable } from '@/components/journal/JournalTable'
 import { PostingDialog } from '@/components/journal/PostingDialog'
@@ -117,6 +117,7 @@ export function JournalPage() {
 
   return (
     <div className={isWide ? 'print-landscape' : undefined}>
+      {isWide && <style media="print">{'@page { size: A4 landscape; margin: 10mm 10mm; }'}</style>}
       {/* แถบสลับสมุดรายวัน 5 เล่มอย่างรวดเร็ว */}
       <div className="no-scrollbar no-print -mx-3.5 mb-5 flex items-center gap-2 overflow-x-auto px-3.5 sm:mx-0 sm:px-0">
         {BOOK_ORDER.map((b) => {
@@ -289,6 +290,8 @@ export function JournalPage() {
           </>
         )}
       </Card>
+
+      <PrintDocFooter />
 
       <EntrySheet open={sheet.open} editing={sheet.editing} book={book} onOpenChange={(open) => setSheet((s) => ({ ...s, open }))} />
       <PostingDialog entry={trace} onOpenChange={(o) => !o && setTrace(null)} />

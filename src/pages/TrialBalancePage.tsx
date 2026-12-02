@@ -1,5 +1,5 @@
 import { FileSpreadsheet, Printer, Scale } from 'lucide-react'
-import { DocHeader, EmptyState, PageHeader, WarningList } from '@/components/common'
+import { DocHeader, EmptyState, PageHeader, PrintDocFooter, WarningList } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/primitives'
 import { useLedger } from '@/hooks/useLedger'
@@ -30,8 +30,8 @@ export function TrialBalancePage() {
 
       {tb.rows.length > 0 && <WarningList warnings={warnings} className="no-print mb-6" />}
 
-      <Card className="print-plain mx-auto max-w-4xl px-3.5 py-6 sm:px-10 sm:py-10">
-        <DocHeader title="งบทดลอง" className="mb-6 sm:mb-8" />
+      <Card className="print-plain print-trial mx-auto max-w-4xl px-3.5 py-6 sm:px-10 sm:py-10">
+        <DocHeader title="งบทดลอง" className="mb-6 print:mb-4 sm:mb-8" />
         {tb.rows.length === 0 ? (
           <EmptyState icon={Scale} title="ยังไม่มียอดคงเหลือ" description="บันทึกรายการในสมุดรายวันหรือโหลดรายการค้าตัวอย่างเพื่อจัดทำงบทดลอง" />
         ) : (
@@ -81,6 +81,15 @@ export function TrialBalancePage() {
           </div>
         )}
       </Card>
+      {tb.rows.length > 0 && (
+        <PrintDocFooter
+          note={
+            tb.balanced
+              ? `สถานะงบทดลอง: ✓ สมดุล (ยอดรวมเดบิต = เครดิต = ${money(tb.totalDr)} บาท)`
+              : `คำเตือน W-01: ✗ งบทดลองไม่สมดุล — ผลต่าง ${money(Math.abs(tb.diff))} บาท`
+          }
+        />
+      )}
     </>
   )
 }

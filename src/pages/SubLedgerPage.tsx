@@ -1,7 +1,7 @@
 import { Printer, Truck, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { Banner, DocHeader, EmptyState, PageHeader } from '@/components/common'
+import { Banner, DocHeader, EmptyState, PageHeader, PrintDocFooter } from '@/components/common'
 import { RunningLedger } from '@/components/ledger/LedgerViews'
 import { Button } from '@/components/ui/button'
 import { Badge, Card, CardHeader, CardTitle } from '@/components/ui/primitives'
@@ -82,8 +82,8 @@ export function SubLedgerPage() {
         })}
       </div>
 
-      <div className="print-block grid gap-6 xl:grid-cols-[1fr_380px] print:space-y-6">
-        <Card className="print-plain min-w-0 overflow-hidden">
+      <div className="no-print grid gap-6 xl:grid-cols-[1fr_380px]">
+        <Card className="min-w-0 overflow-hidden">
           <CardHeader>
             <div>
               <CardTitle className="doc-title text-[16px]">{current?.party.name ?? '-'}</CardTitle>
@@ -143,6 +143,61 @@ export function SubLedgerPage() {
             )}
           </div>
         </Card>
+      </div>
+
+      {/* รูปแบบพิมพ์ A4 อย่างเป็นทางการ: พิมพ์ครบทุกราย + ตารางเทียบบัญชีคุมแบบสะอาดไร้กรอบเงา */}
+      <div className="print-only">
+        {list.map(({ party }) => {
+          const rows = sub[party.id] ?? []
+          if (!rows.length) return null
+          return (
+            <div key={party.id} className="print-avoid-break mb-5">
+              <div className="mb-1 flex items-baseline justify-between gap-2">
+                <div className="doc-title text-[11.5pt] font-semibold text-black">{party.name}</div>
+                <div className="text-[9.5pt] text-[#333]">รหัส {party.id} · เงื่อนไข {party.terms}</div>
+              </div>
+              <RunningLedger postings={rows} normal={isAR ? 'dr' : 'cr'} />
+            </div>
+          )
+        })}
+
+        <div className="print-avoid-break mt-6">
+          <div className="doc-title mb-1.5 text-[11.5pt] font-semibold text-black">
+            ตารางเทียบบัญชีย่อย{label}กับบัญชีคุม ({control})
+          </div>
+          <table className="ledger print-taccount no-sticky">
+            <thead>
+              <tr>
+                <th>รหัส / ชื่อ{label}</th>
+                <th className="num w-40">ยอดคงเหลือ (บาท)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {list.map(({ party, balance }) => (
+                <tr key={party.id}>
+                  <td><span className="mr-2 font-mono">{party.id}</span>{party.name}</td>
+                  <td className="num">{money(balance)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td className="font-semibold">รวมบัญชีย่อย{label}</td>
+                <td className="num"><div className="grand py-0.5 font-semibold">{money(rec.subTotal)}</div></td>
+              </tr>
+              <tr>
+                <td>ยอดบัญชีคุม {control} ({isAR ? 'ลูกหนี้การค้า' : 'เจ้าหนี้การค้า'})</td>
+                <td className="num">{money(rec.control)}</td>
+              </tr>
+            </tfoot>
+          </table>
+          <div className="mt-2 text-[9.5pt] font-semibold text-black">
+            {rec.ok
+              ? `ผลการตรวจสอบ: ✓ ตรงกัน — ยอดรวมบัญชีย่อย${label}เท่ากับบัญชีคุม ${control} (${money(rec.control)} บาท)`
+              : `ผลการตรวจสอบ (${isAR ? 'W-02' : 'W-03'}): ✗ ไม่ตรงกัน ผลต่าง ${money(Math.abs(rec.diff))} บาท`}
+          </div>
+        </div>
+        <PrintDocFooter />
       </div>
     </>
   )
