@@ -387,7 +387,7 @@ export function LandingPage() {
     }
 
     const onScroll = () => {
-      const isMobile = window.innerWidth <= 820
+      const isMobile = window.innerWidth <= 1023
       const vh = window.innerHeight || 1
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh)
       const scrollPct = clamp(window.scrollY / maxScroll)

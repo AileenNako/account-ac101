@@ -335,6 +335,13 @@
 
 .print-only { display: none; }
 
+/* ยกตำแหน่ง Toast บนมือถือและ iPad แนวตั้งให้พ้นแถบเมนูด้านล่าง (Bottom Nav) */
+@media (max-width: 1023px) {
+  [data-sonner-toaster][data-y-position='bottom'] {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
 @media print {
   @page {
     size: A4 portrait;

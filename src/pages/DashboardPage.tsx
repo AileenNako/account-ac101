@@ -168,9 +168,9 @@ export function DashboardPage() {
         <div className="pointer-events-none absolute -right-24 -top-28 size-80 rounded-full bg-[#7c8cc5] opacity-22 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-28 left-1/4 size-72 rounded-full bg-[#d6b48a] opacity-14 blur-3xl" />
 
-        <div className="relative grid lg:grid-cols-[1.35fr_1fr]">
+        <div className="relative grid xl:grid-cols-[1.35fr_1fr]">
           {/* Left editorial column with champagne hairline guide */}
-          <div className="relative p-6 sm:p-8 lg:border-r lg:border-[#d6b48a]/16">
+          <div className="relative p-6 sm:p-8 xl:border-r xl:border-[#d6b48a]/16">
             <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-[#d6b48a]/30 bg-white/[0.05] py-1 pl-1.5 pr-3.5 text-[12px] text-[#e8e5f2]">
               <img
                 src={`${import.meta.env.BASE_URL}aileen-logo.png`}
@@ -211,7 +211,7 @@ export function DashboardPage() {
           </div>
 
           {/* Right ruled telemetry column */}
-          <div className="flex flex-col justify-between border-t border-[#d6b48a]/16 bg-[#111118]/60 p-5 sm:p-8 lg:border-t-0">
+          <div className="flex flex-col justify-between border-t border-[#d6b48a]/16 bg-[#111118]/60 p-5 sm:p-8 xl:border-t-0">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#d6b48a]/14 pb-4 text-[12.5px]">
               <span className="font-medium text-[#d6b48a]">สรุปฐานะการเงินและสมุด 5 เล่ม</span>
               <span className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium', tb.balanced ? 'bg-[#46c88e]/16 text-[#7be0b1]' : 'bg-[#f07b7b]/20 text-[#f5a0a0]')}>

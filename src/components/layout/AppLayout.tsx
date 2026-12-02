@@ -362,7 +362,7 @@ function StatusPill() {
       onClick={() => navigate('/trial')}
       title={healthy ? 'งบทดลองสมดุล' : err ? 'งบทดลองไม่สมดุล' : `มีคำเตือน ${warnings.length} รายการ`}
       className={cn(
-        'flex items-center gap-2 rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors sm:px-3 sm:text-[12.5px]',
+        'flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-2.5 py-1 text-[12px] font-medium transition-colors sm:px-3 sm:text-[12.5px]',
         healthy ? 'border-success/25 bg-success-soft text-success' : err ? 'border-danger/25 bg-danger-soft text-danger' : 'border-warning/25 bg-warning-soft text-warning',
       )}
     >
@@ -502,12 +502,12 @@ export function AppLayout() {
               </div>
             </div>
 
-            <div className="hidden items-center gap-2 text-[13px] text-muted-foreground lg:flex">
-              <Link to="/" className="font-medium text-foreground transition-opacity hover:opacity-65">
+            <div className="hidden min-w-0 items-center gap-2 text-[13px] text-muted-foreground lg:flex">
+              <Link to="/" className="shrink-0 whitespace-nowrap font-medium text-foreground transition-opacity hover:opacity-65">
                 {company.name}
               </Link>
-              <ChevronRight className="size-3.5 opacity-50" />
-              <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[12.5px] font-medium text-primary">{pageName}</span>
+              <ChevronRight className="size-3.5 shrink-0 opacity-50" />
+              <span className="truncate rounded-full bg-primary-soft px-2.5 py-0.5 text-[12.5px] font-medium text-primary">{pageName}</span>
             </div>
 
             <div className="hidden flex-1 lg:block" />
@@ -515,7 +515,7 @@ export function AppLayout() {
             <button
               onClick={() => setCmdOpen(true)}
               aria-label="ค้นหาหน้าหรือคำสั่ง"
-              className="hidden h-9 w-full max-w-[250px] items-center gap-2 rounded-full border border-border bg-background/75 px-3.5 text-[13px] text-muted-foreground transition hover:border-border-strong hover:text-foreground md:flex"
+              className="hidden h-9 w-full max-w-[200px] shrink-0 items-center gap-2 rounded-full border border-border bg-background/75 px-3.5 text-[13px] text-muted-foreground transition hover:border-border-strong hover:text-foreground md:flex xl:max-w-[250px]"
             >
               <Search className="size-3.5 shrink-0" />
               <span className="flex-1 truncate text-left">ค้นหาหน้าหรือคำสั่ง...</span>

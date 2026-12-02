@@ -72,9 +72,9 @@ export function LedgerPage() {
           <EmptyState icon={BookOpen} title="ยังไม่มีบัญชีที่มีการเคลื่อนไหว" description="บันทึกรายการในสมุดรายวัน หรือโหลดรายการค้าตัวอย่าง ระบบจะผ่านรายการมาที่นี่โดยอัตโนมัติ" />
         </Card>
       ) : (
-        <div className="print-block grid gap-5 lg:grid-cols-[280px_1fr] lg:gap-6">
-          {/* แถบเลือกบัญชีแนวนอนสำหรับมือถือ */}
-          <div className="no-scrollbar no-print -mx-3.5 flex items-center gap-2 overflow-x-auto px-3.5 lg:hidden">
+        <div className="print-block grid gap-5 xl:grid-cols-[260px_1fr] xl:gap-6">
+          {/* แถบเลือกบัญชีแนวนอนสำหรับมือถือและ iPad */}
+          <div className="no-scrollbar no-print -mx-3.5 flex items-center gap-2 overflow-x-auto px-3.5 sm:mx-0 sm:px-0 xl:hidden">
             {used.map((a) => {
               const active = !showAll && a.code === selected
               return (
@@ -99,7 +99,7 @@ export function LedgerPage() {
             })}
           </div>
 
-          <Card className="no-print hidden h-fit overflow-hidden lg:sticky lg:top-24 lg:block">
+          <Card className="no-print hidden h-fit overflow-hidden xl:sticky xl:top-24 xl:block">
             <div className="border-b border-border px-4 py-3 text-[13px] font-semibold">บัญชีที่มีการเคลื่อนไหว ({used.length})</div>
             <div className="max-h-[70vh] overflow-y-auto p-2">
               {groups.map((g) => (

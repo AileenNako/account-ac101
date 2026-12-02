@@ -844,8 +844,54 @@
   will-change: filter, color;
 }
 
-/* ---------- Responsive (<= 820px — iPhone / iOS Safari first) ---------- */
-@media (max-width: 820px) {
+/* ---------- Tablet Landscape / Compact Desktop (1024px..1260px — iPad Landscape) ---------- */
+@media (min-width: 1024px) and (max-width: 1260px) {
+  .lp-nav {
+    padding: 0 10px 0 14px;
+    gap: 12px;
+  }
+
+  .lp-links {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+    gap: 16px;
+    font-size: 13.5px;
+  }
+
+  .lp-nav-right {
+    margin-left: 0;
+  }
+
+  .lp-login {
+    font-size: 13px;
+    padding: 0 10px;
+    max-width: 110px;
+    overflow: hidden;
+    transition:
+      max-width 0.35s var(--lp-ease),
+      opacity 0.25s ease,
+      padding 0.35s var(--lp-ease);
+  }
+
+  .lp-nav.on .lp-login {
+    max-width: 0;
+    opacity: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .lp-nav.on .lp-navcta {
+    margin-left: 4px;
+  }
+
+  .lp-hero-cta {
+    max-width: 45vw;
+  }
+}
+
+/* ---------- Responsive (<= 1023px — iPhone + iPad Portrait 768/820/834px) ---------- */
+@media (max-width: 1023px) {
   .lp-links {
     display: none;
   }
@@ -1003,7 +1049,7 @@
     padding-left: 2px;
   }
 
-  /* 2x4 Architectural Module Grid on Mobile: roomy, crisp, tappable */
+  /* 2x4 on iPhone, 4x2 roomy architectural grid on iPad Portrait (640px..1023px) */
   .lp-logos {
     position: static;
     width: 100%;
@@ -1174,6 +1220,80 @@
 
   .lp-scroll-cue {
     display: none;
+  }
+}
+
+/* iPad Portrait polish (640px..1023px): comfortable max-width & 4x2 module grid */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .lp-nav {
+    left: 28px;
+    right: 28px;
+    height: 56px;
+    padding: 0 10px 0 16px;
+  }
+
+  .lp-brand {
+    font-size: 15.5px;
+  }
+
+  .lp-hero {
+    padding: calc(env(safe-area-inset-top, 0px) + 96px) 36px calc(env(safe-area-inset-bottom, 0px) + 40px);
+  }
+
+  .lp-h1 {
+    font-size: clamp(36px, 5.2vw, 52px);
+  }
+
+  .lp-trust {
+    font-size: 15.5px;
+  }
+
+  .lp-logos {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 14px;
+  }
+
+  .lp-logo-cell {
+    min-height: 96px;
+    padding: 16px 10px;
+    font-size: 13px;
+  }
+
+  .lp-logo-cell:nth-child(even) {
+    border-left: none;
+  }
+
+  .lp-logo-cell:nth-child(n + 3) {
+    border-top: none;
+  }
+
+  .lp-logo-cell:not(:nth-child(4n + 1)) {
+    border-left: 1px solid rgba(22, 22, 29, 0.07);
+  }
+
+  .lp-logo-cell:nth-child(n + 5) {
+    border-top: 1px solid rgba(22, 22, 29, 0.07);
+  }
+
+  .lp-stmt {
+    max-width: 680px;
+    font-size: clamp(24px, 3.6vw, 32px);
+  }
+
+  .lp-split-l::before {
+    left: 28px;
+  }
+
+  .lp-h2 {
+    padding: calc(env(safe-area-inset-top, 0px) + 92px) 36px 0 54px;
+    font-size: clamp(32px, 4.4vw, 42px);
+  }
+
+  .lp-row,
+  .lp-split-actions,
+  .lp-credit {
+    padding-left: 54px;
+    padding-right: 36px;
   }
 }
 
