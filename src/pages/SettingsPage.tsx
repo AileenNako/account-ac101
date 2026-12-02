@@ -1,4 +1,4 @@
-import { Building2, Download, FileJson, FileSpreadsheet, FlaskConical, ShieldAlert, Trash2, Upload } from 'lucide-react'
+import { Building2, Download, FileJson, FileSpreadsheet, FlaskConical, Loader2, ShieldAlert, Trash2, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
@@ -14,6 +14,7 @@ export function SettingsPage() {
   const state = useBooks()
   const { company, testMode, entries } = state
   const [draft, setDraft] = useState(company)
+  const [exportingExcel, setExportingExcel] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const confirm = useConfirm()
   const navigate = useNavigate()
@@ -102,7 +103,27 @@ export function SettingsPage() {
           <CardContent className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => exportJSON(state)}><FileJson /> ส่งออก JSON</Button>
             <Button variant="outline" onClick={() => fileRef.current?.click()}><Upload /> นำเข้า JSON</Button>
-            <Button variant="outline" onClick={() => exportExcel(state)}><FileSpreadsheet /> ส่งออก Excel</Button>
+            <Button
+              variant="outline"
+              disabled={exportingExcel}
+              onClick={async () => {
+                if (exportingExcel) return
+                setExportingExcel(true)
+                try {
+                  const filename = await exportExcel(state)
+                  toast.success('ส่งออกไฟล์ Excel เรียบร้อยแล้ว', {
+                    description: `${filename} — ครบ 10 ชีต พร้อมสูตรคำนวณและจัดหน้ากระดาษ A4`,
+                  })
+                } catch {
+                  toast.error('ส่งออกไฟล์ Excel ไม่สำเร็จ')
+                } finally {
+                  setExportingExcel(false)
+                }
+              }}
+            >
+              {exportingExcel ? <Loader2 className="animate-spin" /> : <FileSpreadsheet />}
+              {exportingExcel ? 'กำลังสร้าง Excel...' : 'ส่งออก Excel'}
+            </Button>
             <input
               ref={fileRef}
               type="file"

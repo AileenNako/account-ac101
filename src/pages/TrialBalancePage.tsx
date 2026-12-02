@@ -1,4 +1,7 @@
-import { FileSpreadsheet, Printer, Scale } from 'lucide-react'
+import { AlertTriangle, FileSpreadsheet, Loader2, Printer, Scale } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { toast } from 'sonner'
 import { DocHeader, EmptyState, PageHeader, PrintDocFooter, WarningList } from '@/components/common'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/primitives'
@@ -7,12 +10,26 @@ import { exportExcel } from '@/lib/export'
 import { money, moneyBlank } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useBooks } from '@/store/useBooks'
-import { AlertTriangle } from 'lucide-react'
-import { Link } from 'react-router-dom'
 
 export function TrialBalancePage() {
   const { tb, warnings } = useLedger()
   const state = useBooks()
+  const [exporting, setExporting] = useState(false)
+
+  const handleExportExcel = async () => {
+    if (exporting) return
+    setExporting(true)
+    try {
+      const filename = await exportExcel(state)
+      toast.success('ส่งออกไฟล์ Excel เรียบร้อยแล้ว', {
+        description: `${filename} — ครบ 10 ชีต พร้อมสูตรคำนวณและจัดหน้ากระดาษ A4`,
+      })
+    } catch {
+      toast.error('ส่งออกไฟล์ Excel ไม่สำเร็จ', { description: 'ลองใหม่อีกครั้ง' })
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <>
@@ -22,7 +39,10 @@ export function TrialBalancePage() {
         description="จัดทำจากยอดคงเหลือของบัญชีแยกประเภททั่วไป และตรวจความสมดุลโดยอัตโนมัติ"
         actions={
           <>
-            <Button variant="outline" onClick={() => exportExcel(state)}><FileSpreadsheet /> ส่งออก Excel</Button>
+            <Button variant="outline" disabled={exporting} onClick={handleExportExcel}>
+              {exporting ? <Loader2 className="animate-spin" /> : <FileSpreadsheet />}
+              {exporting ? 'กำลังสร้าง Excel...' : 'ส่งออก Excel'}
+            </Button>
             <Button onClick={() => window.print()}><Printer /> พิมพ์ / PDF</Button>
           </>
         }
