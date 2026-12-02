@@ -290,7 +290,7 @@ export function DashboardPage() {
                   icon={Users}
                   accent="#5468B8"
                   percent={arPct}
-                  hint={`เก็บเงินแล้ว ${arPct}% · ค้าง ${ar.parties.filter((p) => p.balance).length} ราย`}
+                  hint={`ตัดยอดแล้ว ${arPct}% · ค้าง ${ar.parties.filter((p) => p.balance).length} ราย`}
                   to="/sub/debtor"
                 />
               </div>
@@ -301,7 +301,7 @@ export function DashboardPage() {
                   icon={Truck}
                   accent="#C4644A"
                   percent={apPct}
-                  hint={`ชำระหนี้แล้ว ${apPct}% · ค้าง ${ap.parties.filter((p) => p.balance).length} ราย`}
+                  hint={`ตัดยอดแล้ว ${apPct}% · ค้าง ${ap.parties.filter((p) => p.balance).length} ราย`}
                   to="/sub/creditor"
                 />
               </div>
